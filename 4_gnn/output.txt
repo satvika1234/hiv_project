@@ -1,0 +1,688 @@
+======================================================================
+CELL 1: ENVIRONMENT
+======================================================================
+PyTorch: 2.10.0+cu128
+GPU: Tesla T4 (sm_75)
+GPU: OK
+Device: CUDA
+PyG installed
+
+======================================================================
+CELL 2: IMPORTS AND CONFIG
+======================================================================
+CSV:    /kaggle/input/datasets/nightstarryyyy/hiv-curated
+EMB:    /kaggle/input/datasets/nightstarryyyy/hiv-embeddings
+OUT:    /kaggle/working/gnn_results
+Device: CUDA
+
+All 24 drugs included. Adaptive CV based on R count.
+R>=100: 3x5=15 folds | R>=30: 3x3=9 | R>=5: 1x3=3 | R<5: train_eval
+
+======================================================================
+CELL 3: HXB2 REFERENCES
+======================================================================
+PR=99aa  RT=560aa  IN=288aa
+
+======================================================================
+CELL 4: DATA LOADING
+======================================================================
+Functions defined.
+
+======================================================================
+CELL 5: MUTATION GRAPH
+======================================================================
+Graph functions defined.
+
+======================================================================
+CELL 6: HYBRID GNN MODEL
+======================================================================
+HybridGNN: 2,592,004 parameters
+
+======================================================================
+CELL 7: LOSS
+======================================================================
+ConfFocalLoss defined.
+
+======================================================================
+CELL 8: TRAINING HELPERS
+======================================================================
+Helpers defined.
+
+======================================================================
+CELL 9: TRAINING ALL 24 DRUGS
+======================================================================
+
+======================================================================
+  PI
+======================================================================
+  PI: 1602 seqs  emb=(1602, 3840)
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: FPV
+    FPV    S= 795  I= 367  R= 302  HC-S=795  HC-R=302
+    S=795  I=367  R=302  |  HC-S=795  HC-R=302  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9914  Sens=1.000  Spec@0.5=0.843  Spec@opt(0.55)=0.874  ep=12
+    Fold  2/15  AUROC=0.9870  Sens=1.000  Spec@0.5=0.912  Spec@opt(0.40)=0.862  ep=10
+    Fold  3/15  AUROC=0.9864  Sens=1.000  Spec@0.5=0.868  Spec@opt(0.55)=0.899  ep=18
+    Fold  4/15  AUROC=0.9929  Sens=1.000  Spec@0.5=0.780  Spec@opt(0.70)=0.862  ep=4
+    Fold  5/15  AUROC=0.9883  Sens=1.000  Spec@0.5=0.893  Spec@opt(0.40)=0.836  ep=18
+    Fold  6/15  AUROC=0.9954  Sens=1.000  Spec@0.5=0.906  Spec@opt(0.55)=0.950  ep=16
+    Fold  7/15  AUROC=0.9934  Sens=0.984  Spec@0.5=0.918  Spec@opt(0.55)=0.931  ep=5
+    Fold  8/15  AUROC=0.9910  Sens=1.000  Spec@0.5=0.868  Spec@opt(0.55)=0.893  ep=5
+    Fold  9/15  AUROC=0.9883  Sens=1.000  Spec@0.5=0.799  Spec@opt(0.60)=0.836  ep=10
+    Fold 10/15  AUROC=0.9908  Sens=1.000  Spec@0.5=0.906  Spec@opt(0.45)=0.824  ep=23
+    Fold 11/15  AUROC=0.9968  Sens=1.000  Spec@0.5=0.874  Spec@opt(0.50)=0.874  ep=7
+    Fold 12/15  AUROC=0.9909  Sens=1.000  Spec@0.5=0.943  Spec@opt(0.45)=0.925  ep=12
+    Fold 13/15  AUROC=0.9826  Sens=1.000  Spec@0.5=0.824  Spec@opt(0.55)=0.868  ep=5
+    Fold 14/15  AUROC=0.9875  Sens=1.000  Spec@0.5=0.843  Spec@opt(0.30)=0.767  ep=33
+    Fold 15/15  AUROC=0.9878  Sens=0.983  Spec@0.5=0.906  Spec@opt(0.60)=0.918  ep=16
+
+  FPV  [3x5=15]  [ok]
+    S=795  I=367  R=302
+    AUROC:           0.9900 +/- 0.0036
+    AUPRC:           0.9682
+    @ threshold=0.5: Sens=0.9978  Spec=0.8721  F1=0.8569
+    @ optimal thresh(0.51): Sens=0.9945  Spec=0.8746  F1=0.8577
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: ATV
+    ATV    S= 456  I= 191  R= 383  HC-S=456  HC-R=383
+    S=456  I=191  R=383  |  HC-S=456  HC-R=383  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9765  Sens=0.947  Spec@0.5=0.913  Spec@opt(0.45)=0.891  ep=2
+    Fold  2/15  AUROC=0.9977  Sens=1.000  Spec@0.5=0.912  Spec@opt(0.55)=0.912  ep=27
+    Fold  3/15  AUROC=0.9984  Sens=1.000  Spec@0.5=0.967  Spec@opt(0.45)=0.956  ep=39
+    Fold  4/15  AUROC=0.9969  Sens=0.987  Spec@0.5=0.967  Spec@opt(0.45)=0.934  ep=11
+    Fold  5/15  AUROC=0.9918  Sens=1.000  Spec@0.5=0.835  Spec@opt(0.70)=0.934  ep=7
+    Fold  6/15  AUROC=0.9984  Sens=1.000  Spec@0.5=0.859  Spec@opt(0.30)=0.837  ep=22
+    Fold  7/15  AUROC=0.9904  Sens=0.896  Spec@0.5=0.989  Spec@opt(0.25)=0.923  ep=13
+    Fold  8/15  AUROC=0.9946  Sens=0.987  Spec@0.5=0.890  Spec@opt(0.50)=0.890  ep=10
+    Fold  9/15  AUROC=0.9946  Sens=0.987  Spec@0.5=0.868  Spec@opt(0.15)=0.835  ep=49
+    Fold 10/15  AUROC=0.9952  Sens=1.000  Spec@0.5=0.813  Spec@opt(0.60)=0.890  ep=12
+    Fold 11/15  AUROC=0.9933  Sens=1.000  Spec@0.5=0.891  Spec@opt(0.20)=0.848  ep=24
+    Fold 12/15  AUROC=0.9961  Sens=1.000  Spec@0.5=0.912  Spec@opt(0.40)=0.890  ep=16
+    Fold 13/15  AUROC=0.9829  Sens=1.000  Spec@0.5=0.912  Spec@opt(0.70)=0.923  ep=42
+    Fold 14/15  AUROC=0.9977  Sens=0.948  Spec@0.5=0.989  Spec@opt(0.25)=0.846  ep=11
+    Fold 15/15  AUROC=0.9984  Sens=0.947  Spec@0.5=0.989  Spec@opt(0.10)=0.901  ep=22
+
+  ATV  [3x5=15]  [ok]
+    S=456  I=191  R=383
+    AUROC:           0.9935 +/- 0.0060
+    AUPRC:           0.9912
+    @ threshold=0.5: Sens=0.9800  Spec=0.9138  F1=0.9417
+    @ optimal thresh(0.40): Sens=0.9948  Spec=0.8941  F1=0.9384
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: IDV
+    IDV    S= 747  I= 346  R= 451  HC-S=747  HC-R=451
+    S=747  I=346  R=451  |  HC-S=747  HC-R=451  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9982  Sens=1.000  Spec@0.5=0.880  Spec@opt(0.70)=0.980  ep=3
+    Fold  2/15  AUROC=0.9932  Sens=1.000  Spec@0.5=0.913  Spec@opt(0.50)=0.913  ep=5
+    Fold  3/15  AUROC=0.9961  Sens=0.989  Spec@0.5=0.940  Spec@opt(0.65)=0.966  ep=20
+    Fold  4/15  AUROC=0.9863  Sens=1.000  Spec@0.5=0.725  Spec@opt(0.60)=0.846  ep=7
+    Fold  5/15  AUROC=0.9822  Sens=0.978  Spec@0.5=0.913  Spec@opt(0.20)=0.832  ep=12
+    Fold  6/15  AUROC=0.9943  Sens=1.000  Spec@0.5=0.907  Spec@opt(0.55)=0.913  ep=18
+    Fold  7/15  AUROC=0.9927  Sens=0.989  Spec@0.5=0.913  Spec@opt(0.50)=0.913  ep=9
+    Fold  8/15  AUROC=0.9926  Sens=1.000  Spec@0.5=0.859  Spec@opt(0.40)=0.819  ep=14
+    Fold  9/15  AUROC=0.9927  Sens=1.000  Spec@0.5=0.879  Spec@opt(0.55)=0.940  ep=18
+    Fold 10/15  AUROC=0.9931  Sens=1.000  Spec@0.5=0.866  Spec@opt(0.45)=0.832  ep=3
+    Fold 11/15  AUROC=0.9941  Sens=0.989  Spec@0.5=0.940  Spec@opt(0.35)=0.927  ep=15
+    Fold 12/15  AUROC=0.9935  Sens=0.989  Spec@0.5=0.940  Spec@opt(0.60)=0.953  ep=21
+    Fold 13/15  AUROC=0.9914  Sens=0.989  Spec@0.5=0.953  Spec@opt(0.25)=0.866  ep=6
+    Fold 14/15  AUROC=0.9931  Sens=1.000  Spec@0.5=0.893  Spec@opt(0.50)=0.893  ep=9
+    Fold 15/15  AUROC=0.9943  Sens=1.000  Spec@0.5=0.872  Spec@opt(0.60)=0.899  ep=3
+
+  IDV  [3x5=15]  [ok]
+    S=747  I=346  R=451
+    AUROC:           0.9925 +/- 0.0037
+    AUPRC:           0.9860
+    @ threshold=0.5: Sens=0.9948  Spec=0.8928  F1=0.9173
+    @ optimal thresh(0.49): Sens=0.9941  Spec=0.8995  F1=0.9216
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: LPV
+    LPV    S= 647  I= 205  R= 500  HC-S=647  HC-R=500
+    S=647  I=205  R=500  |  HC-S=647  HC-R=500  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9942  Sens=0.990  Spec@0.5=0.977  Spec@opt(0.50)=0.977  ep=9
+    Fold  2/15  AUROC=0.9915  Sens=1.000  Spec@0.5=0.923  Spec@opt(0.65)=0.938  ep=61
+    Fold  3/15  AUROC=0.9955  Sens=0.990  Spec@0.5=0.907  Spec@opt(0.30)=0.884  ep=17
+    Fold  4/15  AUROC=0.9995  Sens=0.990  Spec@0.5=0.992  Spec@opt(0.15)=0.876  ep=13
+    Fold  5/15  AUROC=0.9881  Sens=0.980  Spec@0.5=0.961  Spec@opt(0.25)=0.930  ep=5
+    Fold  6/15  AUROC=0.9974  Sens=1.000  Spec@0.5=0.954  Spec@opt(0.30)=0.931  ep=7
+    Fold  7/15  AUROC=0.9886  Sens=0.990  Spec@0.5=0.954  Spec@opt(0.40)=0.931  ep=11
+    Fold  8/15  AUROC=0.9935  Sens=1.000  Spec@0.5=0.915  Spec@opt(0.40)=0.891  ep=3
+    Fold  9/15  AUROC=0.9951  Sens=0.990  Spec@0.5=0.953  Spec@opt(0.65)=0.961  ep=33
+    Fold 10/15  AUROC=0.9981  Sens=1.000  Spec@0.5=0.961  Spec@opt(0.45)=0.961  ep=19
+    Fold 11/15  AUROC=0.9844  Sens=0.990  Spec@0.5=0.854  Spec@opt(0.55)=0.885  ep=2
+    Fold 12/15  AUROC=0.9994  Sens=0.980  Spec@0.5=0.969  Spec@opt(0.50)=0.969  ep=15
+    Fold 13/15  AUROC=0.9929  Sens=0.980  Spec@0.5=0.938  Spec@opt(0.35)=0.907  ep=16
+    Fold 14/15  AUROC=0.9828  Sens=1.000  Spec@0.5=0.907  Spec@opt(0.20)=0.876  ep=24
+    Fold 15/15  AUROC=0.9988  Sens=1.000  Spec@0.5=0.977  Spec@opt(0.45)=0.961  ep=17
+
+  LPV  [3x5=15]  [ok]
+    S=647  I=205  R=500
+    AUROC:           0.9933 +/- 0.0051
+    AUPRC:           0.9862
+    @ threshold=0.5: Sens=0.9920  Spec=0.9428  F1=0.9607
+    @ optimal thresh(0.41): Sens=0.9947  Spec=0.9253  F1=0.9517
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: NFV
+    NFV    S= 635  I= 315  R= 618  HC-S=635  HC-R=618
+    S=635  I=315  R=618  |  HC-S=635  HC-R=618  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9949  Sens=0.992  Spec@0.5=0.945  Spec@opt(0.35)=0.921  ep=3
+    Fold  2/15  AUROC=0.9920  Sens=0.984  Spec@0.5=0.937  Spec@opt(0.55)=0.937  ep=16
+    Fold  3/15  AUROC=0.9933  Sens=0.984  Spec@0.5=0.921  Spec@opt(0.45)=0.906  ep=17
+    Fold  4/15  AUROC=0.9951  Sens=0.992  Spec@0.5=0.969  Spec@opt(0.35)=0.953  ep=20
+    Fold  5/15  AUROC=0.9963  Sens=0.984  Spec@0.5=0.969  Spec@opt(0.35)=0.945  ep=14
+    Fold  6/15  AUROC=0.9930  Sens=0.992  Spec@0.5=0.906  Spec@opt(0.55)=0.906  ep=12
+    Fold  7/15  AUROC=0.9926  Sens=1.000  Spec@0.5=0.874  Spec@opt(0.65)=0.898  ep=13
+    Fold  8/15  AUROC=0.9994  Sens=1.000  Spec@0.5=0.921  Spec@opt(0.50)=0.921  ep=13
+    Fold  9/15  AUROC=0.9847  Sens=0.984  Spec@0.5=0.913  Spec@opt(0.45)=0.898  ep=21
+    Fold 10/15  AUROC=0.9915  Sens=0.984  Spec@0.5=0.961  Spec@opt(0.35)=0.961  ep=11
+    Fold 11/15  AUROC=0.9985  Sens=0.992  Spec@0.5=0.976  Spec@opt(0.40)=0.953  ep=13
+    Fold 12/15  AUROC=0.9937  Sens=1.000  Spec@0.5=0.866  Spec@opt(0.55)=0.906  ep=4
+    Fold 13/15  AUROC=0.9843  Sens=0.992  Spec@0.5=0.937  Spec@opt(0.35)=0.929  ep=11
+    Fold 14/15  AUROC=0.9867  Sens=0.959  Spec@0.5=0.913  Spec@opt(0.35)=0.874  ep=4
+    Fold 15/15  AUROC=0.9955  Sens=0.992  Spec@0.5=0.882  Spec@opt(0.65)=0.969  ep=12
+
+  NFV  [3x5=15]  [ok]
+    S=635  I=315  R=618
+    AUROC:           0.9928 +/- 0.0043
+    AUPRC:           0.9916
+    @ threshold=0.5: Sens=0.9887  Spec=0.9260  F1=0.9579
+    @ optimal thresh(0.46): Sens=0.9914  Spec=0.9249  F1=0.9587
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: SQV
+    SQV    S= 894  I= 244  R= 420  HC-S=894  HC-R=420
+    S=894  I=244  R=420  |  HC-S=894  HC-R=420  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9906  Sens=0.976  Spec@0.5=0.916  Spec@opt(0.50)=0.916  ep=7
+    Fold  2/15  AUROC=0.9956  Sens=0.976  Spec@0.5=0.922  Spec@opt(0.20)=0.849  ep=42
+    Fold  3/15  AUROC=0.9967  Sens=1.000  Spec@0.5=0.860  Spec@opt(0.55)=0.877  ep=11
+    Fold  4/15  AUROC=0.9827  Sens=0.976  Spec@0.5=0.872  Spec@opt(0.60)=0.899  ep=33
+    Fold  5/15  AUROC=0.9848  Sens=1.000  Spec@0.5=0.629  Spec@opt(0.80)=0.927  ep=5
+    Fold  6/15  AUROC=0.9886  Sens=0.976  Spec@0.5=0.927  Spec@opt(0.35)=0.838  ep=24
+    Fold  7/15  AUROC=0.9882  Sens=0.988  Spec@0.5=0.855  Spec@opt(0.55)=0.899  ep=11
+    Fold  8/15  AUROC=0.9898  Sens=0.952  Spec@0.5=0.972  Spec@opt(0.45)=0.950  ep=20
+    Fold  9/15  AUROC=0.9734  Sens=0.964  Spec@0.5=0.832  Spec@opt(0.60)=0.894  ep=6
+    Fold 10/15  AUROC=0.9977  Sens=1.000  Spec@0.5=0.854  Spec@opt(0.55)=0.865  ep=19
+    Fold 11/15  AUROC=0.9922  Sens=1.000  Spec@0.5=0.821  Spec@opt(0.60)=0.872  ep=8
+    Fold 12/15  AUROC=0.9831  Sens=0.952  Spec@0.5=0.927  Spec@opt(0.40)=0.877  ep=24
+    Fold 13/15  AUROC=0.9910  Sens=0.917  Spec@0.5=0.961  Spec@opt(0.40)=0.933  ep=22
+    Fold 14/15  AUROC=0.9985  Sens=1.000  Spec@0.5=0.939  Spec@opt(0.50)=0.939  ep=11
+    Fold 15/15  AUROC=0.9872  Sens=0.964  Spec@0.5=0.921  Spec@opt(0.35)=0.854  ep=26
+
+  SQV  [3x5=15]  [ok]
+    S=894  I=244  R=420
+    AUROC:           0.9894 +/- 0.0065
+    AUPRC:           0.9778
+    @ threshold=0.5: Sens=0.9762  Spec=0.8806  F1=0.8798
+    @ optimal thresh(0.49): Sens=0.9833  Spec=0.8926  F1=0.8900
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: TPV
+    TPV    S= 611  I= 176  R=  55  HC-S=611  HC-R=55
+    S=611  I=176  R=55  |  HC-S=611  HC-R=55  |  CV=3x3=9  [ok]
+    Fold  1/9  AUROC=0.9434  Sens=1.000  Spec@0.5=0.721  Spec@opt(0.55)=0.765  ep=21
+    Fold  2/9  AUROC=0.9464  Sens=1.000  Spec@0.5=0.642  Spec@opt(0.55)=0.667  ep=5
+    Fold  3/9  AUROC=0.9606  Sens=0.947  Spec@0.5=0.798  Spec@opt(0.45)=0.798  ep=40
+    Fold  4/9  AUROC=0.9529  Sens=1.000  Spec@0.5=0.569  Spec@opt(0.55)=0.618  ep=4
+    Fold  5/9  AUROC=0.9553  Sens=1.000  Spec@0.5=0.691  Spec@opt(0.60)=0.775  ep=30
+    Fold  6/9  AUROC=0.9723  Sens=0.947  Spec@0.5=0.808  Spec@opt(0.60)=0.857  ep=48
+    Fold  7/9  AUROC=0.9779  Sens=0.944  Spec@0.5=0.804  Spec@opt(0.65)=0.956  ep=25
+    Fold  8/9  AUROC=0.9850  Sens=1.000  Spec@0.5=0.755  Spec@opt(0.60)=0.814  ep=35
+    Fold  9/9  AUROC=0.9362  Sens=1.000  Spec@0.5=0.675  Spec@opt(0.65)=0.926  ep=15
+
+  TPV  [3x3=9]  [ok]
+    S=611  I=176  R=55
+    AUROC:           0.9589 +/- 0.0156
+    AUPRC:           0.7559
+    @ threshold=0.5: Sens=0.9821  Spec=0.7180  F1=0.3938
+    @ optimal thresh(0.58): Sens=0.9587  Spec=0.7972  F1=0.4898
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: DRV
+    DRV    S= 449  I= 127  R=  96  HC-S=449  HC-R=96
+    S=449  I=127  R=96  |  HC-S=449  HC-R=96  |  CV=3x3=9  [ok]
+    Fold  1/9  AUROC=0.9965  Sens=1.000  Spec@0.5=0.687  Spec@opt(0.75)=0.900  ep=7
+    Fold  2/9  AUROC=0.9798  Sens=1.000  Spec@0.5=0.767  Spec@opt(0.30)=0.687  ep=5
+    Fold  3/9  AUROC=0.9805  Sens=1.000  Spec@0.5=0.846  Spec@opt(0.55)=0.893  ep=3
+    Fold  4/9  AUROC=0.9817  Sens=1.000  Spec@0.5=0.667  Spec@opt(0.80)=0.913  ep=4
+    Fold  5/9  AUROC=0.9948  Sens=1.000  Spec@0.5=0.827  Spec@opt(0.75)=0.913  ep=9
+    Fold  6/9  AUROC=0.9872  Sens=1.000  Spec@0.5=0.812  Spec@opt(0.70)=0.866  ep=15
+    Fold  7/9  AUROC=0.9879  Sens=1.000  Spec@0.5=0.833  Spec@opt(0.70)=0.940  ep=7
+    Fold  8/9  AUROC=0.9854  Sens=1.000  Spec@0.5=0.893  Spec@opt(0.70)=0.940  ep=17
+    Fold  9/9  AUROC=0.9715  Sens=1.000  Spec@0.5=0.611  Spec@opt(0.65)=0.772  ep=4
+
+  DRV  [3x3=9]  [ok]
+    S=449  I=127  R=96
+    AUROC:           0.9850 +/- 0.0073
+    AUPRC:           0.9399
+    @ threshold=0.5: Sens=1.0000  Spec=0.7713  F1=0.6634
+    @ optimal thresh(0.66): Sens=0.9792  Spec=0.8693  F1=0.7693
+
+======================================================================
+  NRTI
+======================================================================
+  NRTI: 2150 seqs  emb=(2150, 3840)
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: 3TC
+    3TC    S= 745  I= 323  R=1026  HC-S=745  HC-R=1026
+    S=745  I=323  R=1026  |  HC-S=745  HC-R=1026  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9813  Sens=0.990  Spec@0.5=0.839  Spec@opt(0.50)=0.839  ep=18
+    Fold  2/15  AUROC=0.9911  Sens=0.990  Spec@0.5=0.906  Spec@opt(0.35)=0.866  ep=30
+    Fold  3/15  AUROC=0.9823  Sens=0.971  Spec@0.5=0.913  Spec@opt(0.10)=0.779  ep=41
+    Fold  4/15  AUROC=0.9807  Sens=0.980  Spec@0.5=0.819  Spec@opt(0.55)=0.826  ep=21
+    Fold  5/15  AUROC=0.9841  Sens=0.990  Spec@0.5=0.805  Spec@opt(0.25)=0.765  ep=60
+    Fold  6/15  AUROC=0.9928  Sens=0.966  Spec@0.5=0.960  Spec@opt(0.25)=0.832  ep=29
+    Fold  7/15  AUROC=0.9928  Sens=0.976  Spec@0.5=0.960  Spec@opt(0.20)=0.859  ep=27
+    Fold  8/15  AUROC=0.9799  Sens=0.995  Spec@0.5=0.785  Spec@opt(0.60)=0.859  ep=16
+    Fold  9/15  AUROC=0.9833  Sens=0.966  Spec@0.5=0.886  Spec@opt(0.35)=0.799  ep=15
+    Fold 10/15  AUROC=0.9727  Sens=0.980  Spec@0.5=0.852  Spec@opt(0.25)=0.732  ep=27
+    Fold 11/15  AUROC=0.9909  Sens=0.981  Spec@0.5=0.893  Spec@opt(0.55)=0.926  ep=20
+    Fold 12/15  AUROC=0.9949  Sens=0.990  Spec@0.5=0.899  Spec@opt(0.45)=0.866  ep=19
+    Fold 13/15  AUROC=0.9701  Sens=0.995  Spec@0.5=0.792  Spec@opt(0.45)=0.765  ep=38
+    Fold 14/15  AUROC=0.9803  Sens=0.883  Spec@0.5=0.966  Spec@opt(0.25)=0.866  ep=11
+    Fold 15/15  AUROC=0.9846  Sens=0.990  Spec@0.5=0.852  Spec@opt(0.35)=0.785  ep=18
+
+  3TC  [3x5=15]  [ok]
+    S=745  I=323  R=1026
+    AUROC:           0.9841 +/- 0.0070
+    AUPRC:           0.9861
+    @ threshold=0.5: Sens=0.9763  Spec=0.8752  F1=0.9449
+    @ optimal thresh(0.36): Sens=0.9899  Spec=0.8242  F1=0.9352
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: ABC
+    ABC    S= 850  I= 902  R= 243  HC-S=850  HC-R=243
+    S=850  I=902  R=243  |  HC-S=850  HC-R=243  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9634  Sens=1.000  Spec@0.5=0.665  Spec@opt(0.60)=0.782  ep=5
+    Fold  2/15  AUROC=0.9788  Sens=1.000  Spec@0.5=0.735  Spec@opt(0.40)=0.635  ep=16
+    Fold  3/15  AUROC=0.9635  Sens=1.000  Spec@0.5=0.694  Spec@opt(0.60)=0.765  ep=9
+    Fold  4/15  AUROC=0.9632  Sens=0.979  Spec@0.5=0.741  Spec@opt(0.45)=0.659  ep=17
+    Fold  5/15  AUROC=0.9804  Sens=0.979  Spec@0.5=0.771  Spec@opt(0.55)=0.800  ep=19
+    Fold  6/15  AUROC=0.9819  Sens=0.980  Spec@0.5=0.800  Spec@opt(0.50)=0.800  ep=13
+    Fold  7/15  AUROC=0.9635  Sens=1.000  Spec@0.5=0.700  Spec@opt(0.55)=0.735  ep=27
+    Fold  8/15  AUROC=0.9762  Sens=1.000  Spec@0.5=0.729  Spec@opt(0.45)=0.647  ep=19
+    Fold  9/15  AUROC=0.9755  Sens=1.000  Spec@0.5=0.712  Spec@opt(0.50)=0.712  ep=25
+    Fold 10/15  AUROC=0.9598  Sens=0.979  Spec@0.5=0.753  Spec@opt(0.50)=0.753  ep=24
+    Fold 12/15  AUROC=0.9486  Sens=1.000  Spec@0.5=0.706  Spec@opt(0.65)=0.782  ep=31
+    Fold 13/15  AUROC=0.9636  Sens=0.959  Spec@0.5=0.729  Spec@opt(0.45)=0.700  ep=23
+    Fold 14/15  AUROC=0.9725  Sens=1.000  Spec@0.5=0.624  Spec@opt(0.60)=0.753  ep=13
+    Fold 15/15  AUROC=0.9624  Sens=1.000  Spec@0.5=0.624  Spec@opt(0.60)=0.765  ep=6
+
+  ABC  [3x5=15]  [ok]
+    S=850  I=902  R=243
+    AUROC:           0.9690 +/- 0.0095
+    AUPRC:           0.9026
+    @ threshold=0.5: Sens=0.9918  Spec=0.7204  F1=0.6705
+    @ optimal thresh(0.52): Sens=0.9863  Spec=0.7329  F1=0.6779
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: AZT
+    AZT    S=1181  I= 494  R= 415  HC-S=1181  HC-R=415
+    S=1181  I=494  R=415  |  HC-S=1181  HC-R=415  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9557  Sens=0.964  Spec@0.5=0.768  Spec@opt(0.45)=0.747  ep=20
+    Fold  2/15  AUROC=0.9641  Sens=1.000  Spec@0.5=0.754  Spec@opt(0.60)=0.839  ep=7
+    Fold  3/15  AUROC=0.9698  Sens=0.988  Spec@0.5=0.852  Spec@opt(0.40)=0.835  ep=21
+    Fold  4/15  AUROC=0.9535  Sens=0.928  Spec@0.5=0.839  Spec@opt(0.50)=0.839  ep=21
+    Fold  5/15  AUROC=0.9615  Sens=0.964  Spec@0.5=0.792  Spec@opt(0.50)=0.792  ep=24
+    Fold  6/15  AUROC=0.9674  Sens=0.964  Spec@0.5=0.747  Spec@opt(0.55)=0.806  ep=17
+    Fold  7/15  AUROC=0.9465  Sens=0.988  Spec@0.5=0.665  Spec@opt(0.65)=0.835  ep=8
+    Fold  8/15  AUROC=0.9521  Sens=0.964  Spec@0.5=0.843  Spec@opt(0.55)=0.864  ep=11
+    Fold  9/15  AUROC=0.9654  Sens=1.000  Spec@0.5=0.763  Spec@opt(0.60)=0.826  ep=8
+    Fold 10/15  AUROC=0.9567  Sens=0.928  Spec@0.5=0.873  Spec@opt(0.25)=0.763  ep=21
+    Fold 11/15  AUROC=0.9626  Sens=0.976  Spec@0.5=0.747  Spec@opt(0.65)=0.840  ep=15
+    Fold 12/15  AUROC=0.9526  Sens=0.928  Spec@0.5=0.831  Spec@opt(0.45)=0.822  ep=11
+    Fold 13/15  AUROC=0.9489  Sens=0.988  Spec@0.5=0.771  Spec@opt(0.35)=0.708  ep=39
+    Fold 14/15  AUROC=0.9653  Sens=0.976  Spec@0.5=0.788  Spec@opt(0.40)=0.691  ep=16
+    Fold 15/15  AUROC=0.9759  Sens=0.988  Spec@0.5=0.818  Spec@opt(0.50)=0.818  ep=13
+
+  AZT  [3x5=15]  [ok]
+    S=1181  I=494  R=415
+    AUROC:           0.9599 +/- 0.0081
+    AUPRC:           0.8852
+    @ threshold=0.5: Sens=0.9695  Spec=0.7900  F1=0.7575
+    @ optimal thresh(0.49): Sens=0.9647  Spec=0.8016  F1=0.7648
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: D4T
+    D4T    S=1322  I= 573  R= 193  HC-S=1322  HC-R=193
+    S=1322  I=573  R=193  |  HC-S=1322  HC-R=193  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9490  Sens=0.974  Spec@0.5=0.583  Spec@opt(0.55)=0.640  ep=9
+    Fold  2/15  AUROC=0.9273  Sens=1.000  Spec@0.5=0.527  Spec@opt(0.60)=0.712  ep=2
+    Fold  3/15  AUROC=0.9377  Sens=0.949  Spec@0.5=0.731  Spec@opt(0.45)=0.682  ep=28
+    Fold  4/15  AUROC=0.9669  Sens=0.974  Spec@0.5=0.702  Spec@opt(0.55)=0.751  ep=26
+    Fold  5/15  AUROC=0.9286  Sens=0.974  Spec@0.5=0.664  Spec@opt(0.60)=0.796  ep=32
+    Fold  6/15  AUROC=0.9697  Sens=1.000  Spec@0.5=0.606  Spec@opt(0.65)=0.811  ep=20
+    Fold  7/15  AUROC=0.9560  Sens=1.000  Spec@0.5=0.572  Spec@opt(0.65)=0.761  ep=12
+    Fold  8/15  AUROC=0.9573  Sens=0.974  Spec@0.5=0.701  Spec@opt(0.50)=0.701  ep=20
+    Fold  9/15  AUROC=0.9346  Sens=0.974  Spec@0.5=0.664  Spec@opt(0.50)=0.664  ep=11
+    Fold 10/15  AUROC=0.9200  Sens=1.000  Spec@0.5=0.370  Spec@opt(0.65)=0.706  ep=7
+    Fold 11/15  AUROC=0.9506  Sens=1.000  Spec@0.5=0.659  Spec@opt(0.50)=0.659  ep=23
+    Fold 12/15  AUROC=0.9414  Sens=1.000  Spec@0.5=0.617  Spec@opt(0.65)=0.852  ep=11
+    Fold 13/15  AUROC=0.9589  Sens=0.974  Spec@0.5=0.723  Spec@opt(0.55)=0.792  ep=25
+    Fold 14/15  AUROC=0.9534  Sens=1.000  Spec@0.5=0.604  Spec@opt(0.65)=0.830  ep=7
+    Fold 15/15  AUROC=0.9515  Sens=0.947  Spec@0.5=0.668  Spec@opt(0.75)=0.917  ep=41
+
+  D4T  [3x5=15]  [ok]
+    S=1322  I=573  R=193
+    AUROC:           0.9469 +/- 0.0143
+    AUPRC:           0.7703
+    @ threshold=0.5: Sens=0.9827  Spec=0.6261  F1=0.4390
+    @ optimal thresh(0.59): Sens=0.9428  Spec=0.7516  F1=0.5288
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: DDI
+    DDI    S=1557  I= 500  R=  47  HC-S=1557  HC-R=47
+    S=1557  I=500  R=47  |  HC-S=1557  HC-R=47  |  CV=3x3=9  [limited]
+    Fold  1/9  AUROC=0.9340  Sens=1.000  Spec@0.5=0.545  Spec@opt(0.60)=0.711  ep=7
+    Fold  2/9  AUROC=0.9453  Sens=1.000  Spec@0.5=0.389  Spec@opt(0.75)=0.746  ep=21
+    Fold  3/9  AUROC=0.9514  Sens=1.000  Spec@0.5=0.326  Spec@opt(0.75)=0.807  ep=9
+    Fold  4/9  AUROC=0.9529  Sens=1.000  Spec@0.5=0.459  Spec@opt(0.70)=0.697  ep=10
+    Fold  5/9  AUROC=0.9262  Sens=0.938  Spec@0.5=0.462  Spec@opt(0.70)=0.751  ep=16
+    Fold  6/9  AUROC=0.9351  Sens=1.000  Spec@0.5=0.347  Spec@opt(0.75)=0.726  ep=17
+    Fold  7/9  AUROC=0.9210  Sens=0.938  Spec@0.5=0.353  Spec@opt(0.65)=0.618  ep=16
+    Fold  8/9  AUROC=0.9503  Sens=1.000  Spec@0.5=0.368  Spec@opt(0.70)=0.680  ep=10
+    Fold  9/9  AUROC=0.9503  Sens=1.000  Spec@0.5=0.618  Spec@opt(0.20)=0.528  ep=38
+
+  DDI  [3x3=9]  [limited]
+    S=1557  I=500  R=47
+    AUROC:           0.9407 +/- 0.0113
+    AUPRC:           0.4648
+    @ threshold=0.5: Sens=0.9861  Spec=0.4297  F1=0.0970
+    @ optimal thresh(0.64): Sens=0.9718  Spec=0.6962  F1=0.1679
+    NOTE: limited — treat results with caution
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: TDF
+    TDF    S=1096  I= 477  R= 133  HC-S=1096  HC-R=133
+    S=1096  I=477  R=133  |  HC-S=1096  HC-R=133  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9430  Sens=0.962  Spec@0.5=0.623  Spec@opt(0.60)=0.745  ep=23
+    Fold  2/15  AUROC=0.9476  Sens=0.926  Spec@0.5=0.804  Spec@opt(0.50)=0.804  ep=53
+    Fold  3/15  AUROC=0.9506  Sens=1.000  Spec@0.5=0.589  Spec@opt(0.55)=0.648  ep=20
+    Fold  4/15  AUROC=0.9369  Sens=0.963  Spec@0.5=0.644  Spec@opt(0.65)=0.772  ep=14
+    Fold  5/15  AUROC=0.9264  Sens=1.000  Spec@0.5=0.539  Spec@opt(0.60)=0.667  ep=7
+    Fold  6/15  AUROC=0.9073  Sens=0.962  Spec@0.5=0.714  Spec@opt(0.55)=0.782  ep=33
+    Fold  7/15  AUROC=0.9454  Sens=0.963  Spec@0.5=0.721  Spec@opt(0.55)=0.767  ep=24
+    Fold  8/15  AUROC=0.9682  Sens=1.000  Spec@0.5=0.534  Spec@opt(0.55)=0.566  ep=14
+    Fold  9/15  AUROC=0.9156  Sens=0.963  Spec@0.5=0.658  Spec@opt(0.60)=0.767  ep=37
+    Fold 10/15  AUROC=0.9643  Sens=0.962  Spec@0.5=0.635  Spec@opt(0.55)=0.699  ep=7
+    Fold 11/15  AUROC=0.9241  Sens=1.000  Spec@0.5=0.673  Spec@opt(0.30)=0.532  ep=16
+    Fold 12/15  AUROC=0.9433  Sens=1.000  Spec@0.5=0.553  Spec@opt(0.60)=0.680  ep=9
+    Fold 13/15  AUROC=0.9594  Sens=0.963  Spec@0.5=0.790  Spec@opt(0.55)=0.822  ep=42
+    Fold 14/15  AUROC=0.9119  Sens=0.889  Spec@0.5=0.694  Spec@opt(0.45)=0.635  ep=21
+    Fold 15/15  AUROC=0.9696  Sens=1.000  Spec@0.5=0.735  Spec@opt(0.35)=0.662  ep=41
+
+  TDF  [3x5=15]  [ok]
+    S=1096  I=477  R=133
+    AUROC:           0.9409 +/- 0.0196
+    AUPRC:           0.6767
+    @ threshold=0.5: Sens=0.9701  Spec=0.6603  F1=0.4146
+    @ optimal thresh(0.53): Sens=0.9601  Spec=0.7032  F1=0.4453
+
+======================================================================
+  NNRTI
+======================================================================
+  NNRTI: 1564 seqs  emb=(1564, 3840)
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: EFV
+    EFV    S= 790  I= 233  R= 432  HC-S=790  HC-R=432
+    S=790  I=233  R=432  |  HC-S=790  HC-R=432  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9507  Sens=0.943  Spec@0.5=0.835  Spec@opt(0.40)=0.797  ep=54
+    Fold  2/15  AUROC=0.9655  Sens=0.977  Spec@0.5=0.759  Spec@opt(0.60)=0.835  ep=34
+    Fold  3/15  AUROC=0.9391  Sens=0.953  Spec@0.5=0.785  Spec@opt(0.65)=0.892  ep=13
+    Fold  4/15  AUROC=0.9277  Sens=0.860  Spec@0.5=0.880  Spec@opt(0.45)=0.867  ep=30
+    Fold  5/15  AUROC=0.9629  Sens=0.919  Spec@0.5=0.892  Spec@opt(0.40)=0.880  ep=46
+    Fold  6/15  AUROC=0.8824  Sens=0.977  Spec@0.5=0.405  Spec@opt(0.70)=0.797  ep=11
+    Fold  7/15  AUROC=0.9691  Sens=0.943  Spec@0.5=0.861  Spec@opt(0.60)=0.892  ep=40
+    Fold  8/15  AUROC=0.9812  Sens=1.000  Spec@0.5=0.816  Spec@opt(0.65)=0.867  ep=36
+    Fold  9/15  AUROC=0.9600  Sens=0.802  Spec@0.5=0.937  Spec@opt(0.25)=0.842  ep=31
+    Fold 10/15  AUROC=0.9749  Sens=0.977  Spec@0.5=0.823  Spec@opt(0.80)=0.918  ep=51
+    Fold 11/15  AUROC=0.9206  Sens=0.862  Spec@0.5=0.867  Spec@opt(0.30)=0.797  ep=38
+    Fold 12/15  AUROC=0.9604  Sens=0.943  Spec@0.5=0.873  Spec@opt(0.50)=0.873  ep=45
+    Fold 13/15  AUROC=0.9465  Sens=0.872  Spec@0.5=0.873  Spec@opt(0.40)=0.728  ep=18
+    Fold 14/15  AUROC=0.9681  Sens=0.605  Spec@0.5=0.987  Spec@opt(0.35)=0.943  ep=25
+    Fold 15/15  AUROC=0.9525  Sens=0.919  Spec@0.5=0.848  Spec@opt(0.55)=0.886  ep=32
+
+  EFV  [3x5=15]  [ok]
+    S=790  I=233  R=432
+    AUROC:           0.9508 +/- 0.0244
+    AUPRC:           0.9028
+    @ threshold=0.5: Sens=0.9034  Spec=0.8295  F1=0.8194
+    @ optimal thresh(0.51): Sens=0.9205  Spec=0.8544  F1=0.8429
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: NVP
+    NVP    S= 698  I= 138  R= 602  HC-S=698  HC-R=602
+    S=698  I=138  R=602  |  HC-S=698  HC-R=602  |  CV=3x5=15  [ok]
+    Fold  1/15  AUROC=0.9582  Sens=0.950  Spec@0.5=0.886  Spec@opt(0.55)=0.900  ep=30
+    Fold  2/15  AUROC=0.9560  Sens=0.925  Spec@0.5=0.814  Spec@opt(0.40)=0.786  ep=47
+    Fold  3/15  AUROC=0.9604  Sens=0.833  Spec@0.5=0.914  Spec@opt(0.30)=0.843  ep=23
+    Fold  4/15  AUROC=0.9559  Sens=0.975  Spec@0.5=0.683  Spec@opt(0.70)=0.892  ep=32
+    Fold  5/15  AUROC=0.9840  Sens=0.901  Spec@0.5=0.971  Spec@opt(0.35)=0.906  ep=24
+    Fold  6/15  AUROC=0.9610  Sens=0.908  Spec@0.5=0.864  Spec@opt(0.55)=0.907  ep=30
+    Fold  7/15  AUROC=0.9624  Sens=0.917  Spec@0.5=0.864  Spec@opt(0.70)=0.921  ep=47
+    Fold  8/15  AUROC=0.9639  Sens=0.958  Spec@0.5=0.871  Spec@opt(0.25)=0.807  ep=51
+    Fold  9/15  AUROC=0.9760  Sens=0.967  Spec@0.5=0.885  Spec@opt(0.20)=0.806  ep=56
+    Fold 10/15  AUROC=0.9688  Sens=0.934  Spec@0.5=0.863  Spec@opt(0.50)=0.863  ep=33
+    Fold 11/15  AUROC=0.9801  Sens=0.967  Spec@0.5=0.900  Spec@opt(0.45)=0.886  ep=32
+    Fold 12/15  AUROC=0.9565  Sens=0.942  Spec@0.5=0.843  Spec@opt(0.40)=0.786  ep=33
+    Fold 13/15  AUROC=0.9533  Sens=0.958  Spec@0.5=0.764  Spec@opt(0.35)=0.629  ep=38
+    Fold 14/15  AUROC=0.9717  Sens=0.893  Spec@0.5=0.971  Spec@opt(0.30)=0.899  ep=31
+    Fold 15/15  AUROC=0.9781  Sens=0.942  Spec@0.5=0.921  Spec@opt(0.30)=0.856  ep=52
+
+  NVP  [3x5=15]  [ok]
+    S=698  I=138  R=602
+    AUROC:           0.9657 +/- 0.0096
+    AUPRC:           0.9571
+    @ threshold=0.5: Sens=0.9313  Spec=0.8678  F1=0.8944
+    @ optimal thresh(0.42): Sens=0.9374  Spec=0.8458  F1=0.8869
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: ETR
+    ETR    S= 442  I= 136  R=  53  HC-S=442  HC-R=53
+    S=442  I=136  R=53  |  HC-S=442  HC-R=53  |  CV=3x3=9  [ok]
+    Fold  1/9  AUROC=0.9281  Sens=1.000  Spec@0.5=0.405  Spec@opt(0.75)=0.757  ep=39
+    Fold  2/9  AUROC=0.7717  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.60)=0.912  ep=5
+    Fold  3/9  AUROC=0.9104  Sens=0.833  Spec@0.5=0.844  Spec@opt(0.15)=0.707  ep=50
+    Fold  4/9  AUROC=0.8402  Sens=0.706  Spec@0.5=0.784  Spec@opt(0.65)=0.926  ep=28
+    Fold  5/9  AUROC=0.8840  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=1
+    Fold  6/9  AUROC=0.7910  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=1
+    Fold  7/9  AUROC=0.9181  Sens=0.647  Spec@0.5=0.959  Spec@opt(0.25)=0.703  ep=26
+    Fold  8/9  AUROC=0.9176  Sens=0.889  Spec@0.5=0.810  Spec@opt(0.35)=0.755  ep=47
+    Fold  9/9  AUROC=0.8583  Sens=0.833  Spec@0.5=0.735  Spec@opt(0.60)=0.850  ep=24
+
+  ETR  [3x3=9]  [ok]
+    S=442  I=136  R=53
+    AUROC:           0.8688 +/- 0.0545
+    AUPRC:           0.5276
+    @ threshold=0.5: Sens=0.8787  Spec=0.5040  F1=0.3753
+    @ optimal thresh(0.39): Sens=0.8174  Spec=0.6233  F1=0.3963
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: RPV
+    RPV    S= 115  I=  63  R=  36  HC-S=115  HC-R=36
+    S=115  I=63  R=36  |  HC-S=115  HC-R=36  |  CV=3x3=9  [limited]
+    Fold  1/9  AUROC=0.8333  Sens=0.917  Spec@0.5=0.538  Spec@opt(0.45)=0.103  ep=9
+    Fold  2/9  AUROC=0.7895  Sens=1.000  Spec@0.5=0.368  Spec@opt(0.45)=0.289  ep=32
+    Fold  3/9  AUROC=0.7697  Sens=1.000  Spec@0.5=0.184  Spec@opt(0.75)=0.684  ep=27
+    Fold  4/9  AUROC=0.6197  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=1
+    Fold  5/9  AUROC=0.7610  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.55)=0.579  ep=5
+    Fold  6/9  AUROC=0.6864  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=4
+    Fold  7/9  AUROC=0.8675  Sens=1.000  Spec@0.5=0.590  Spec@opt(0.60)=0.821  ep=21
+    Fold  8/9  AUROC=0.8421  Sens=1.000  Spec@0.5=0.474  Spec@opt(0.50)=0.474  ep=14
+    Fold  9/9  AUROC=0.9189  Sens=1.000  Spec@0.5=0.421  Spec@opt(0.50)=0.421  ep=25
+
+  RPV  [3x3=9]  [limited]
+    S=115  I=63  R=36
+    AUROC:           0.7876 +/- 0.0870
+    AUPRC:           0.5826
+    @ threshold=0.5: Sens=0.9907  Spec=0.2862  F1=0.4773
+    @ optimal thresh(0.44): Sens=0.8981  Spec=0.3745  F1=0.4778
+    NOTE: limited — treat results with caution
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: DOR
+    DOR    S=  27  I=  34  R=  26  HC-S=27  HC-R=26
+    S=27  I=34  R=26  |  HC-S=27  HC-R=26  |  CV=1x3=3 [limited]  [very_limited]
+    Fold  1/3  AUROC=0.7778  Sens=1.000  Spec@0.5=0.111  Spec@opt(0.10)=0.000  ep=14
+    Fold  2/3  AUROC=0.8519  Sens=1.000  Spec@0.5=0.556  Spec@opt(0.70)=0.556  ep=18
+    Fold  3/3  AUROC=0.6528  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=3
+
+  DOR  [1x3=3 [limited]]  [very_limited]
+    S=27  I=34  R=26
+    AUROC:           0.7608 +/- 0.0822
+    AUPRC:           0.7416
+    @ threshold=0.5: Sens=1.0000  Spec=0.2222  F1=0.7168
+    @ optimal thresh(0.30): Sens=0.9630  Spec=0.1852  F1=0.6895
+    NOTE: very_limited — treat results with caution
+
+======================================================================
+  INI
+======================================================================
+  INI: 532 seqs  emb=(532, 3840)
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: RAL
+    RAL    S= 311  I=  19  R=  96  HC-S=311  HC-R=96
+    S=311  I=19  R=96  |  HC-S=311  HC-R=96  |  CV=3x3=9  [ok]
+    Fold  1/9  AUROC=0.9781  Sens=0.938  Spec@0.5=0.865  Spec@opt(0.70)=0.952  ep=8
+    Fold  2/9  AUROC=0.9898  Sens=0.906  Spec@0.5=0.952  Spec@opt(0.25)=0.933  ep=38
+    Fold  3/9  AUROC=0.9930  Sens=1.000  Spec@0.5=0.981  Spec@opt(0.35)=0.961  ep=10
+    Fold  4/9  AUROC=0.9964  Sens=1.000  Spec@0.5=0.962  Spec@opt(0.60)=0.962  ep=26
+    Fold  5/9  AUROC=0.9865  Sens=0.969  Spec@0.5=0.933  Spec@opt(0.40)=0.894  ep=4
+    Fold  6/9  AUROC=0.9921  Sens=1.000  Spec@0.5=0.913  Spec@opt(0.40)=0.845  ep=10
+    Fold  7/9  AUROC=0.9949  Sens=1.000  Spec@0.5=0.817  Spec@opt(0.45)=0.760  ep=7
+    Fold  8/9  AUROC=0.9582  Sens=0.250  Spec@0.5=0.990  Spec@opt(0.50)=0.990  ep=1
+    Fold  9/9  AUROC=0.9815  Sens=1.000  Spec@0.5=0.553  Spec@opt(0.50)=0.553  ep=1
+
+  RAL  [3x3=9]  [ok]
+    S=311  I=19  R=96
+    AUROC:           0.9856 +/- 0.0113
+    AUPRC:           0.9559
+    @ threshold=0.5: Sens=0.8958  Spec=0.8851  F1=0.7872
+    @ optimal thresh(0.46): Sens=0.8889  Spec=0.8722  F1=0.7692
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: EVG
+    EVG    S= 282  I=  25  R=  89  HC-S=282  HC-R=89
+    S=282  I=25  R=89  |  HC-S=282  HC-R=89  |  CV=3x3=9  [ok]
+    Fold  1/9  AUROC=0.9908  Sens=1.000  Spec@0.5=0.904  Spec@opt(0.45)=0.883  ep=12
+    Fold  2/9  AUROC=0.9901  Sens=0.967  Spec@0.5=0.957  Spec@opt(0.80)=0.989  ep=9
+    Fold  3/9  AUROC=0.9670  Sens=0.897  Spec@0.5=0.883  Spec@opt(0.35)=0.713  ep=6
+    Fold  4/9  AUROC=0.9649  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=1
+    Fold  5/9  AUROC=0.9837  Sens=0.933  Spec@0.5=0.915  Spec@opt(0.35)=0.787  ep=9
+    Fold  6/9  AUROC=0.9850  Sens=1.000  Spec@0.5=0.819  Spec@opt(0.80)=0.947  ep=13
+    Fold  7/9  AUROC=0.9812  Sens=1.000  Spec@0.5=0.851  Spec@opt(0.65)=0.883  ep=18
+    Fold  8/9  AUROC=0.9805  Sens=0.967  Spec@0.5=0.681  Spec@opt(0.50)=0.681  ep=3
+    Fold  9/9  AUROC=0.9846  Sens=1.000  Spec@0.5=0.819  Spec@opt(0.50)=0.819  ep=8
+
+  EVG  [3x3=9]  [ok]
+    S=282  I=25  R=89
+    AUROC:           0.9809 +/- 0.0086
+    AUPRC:           0.9442
+    @ threshold=0.5: Sens=0.9737  Spec=0.7589  F1=0.7584
+    @ optimal thresh(0.50): Sens=0.9812  Spec=0.7447  F1=0.7524
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: DTG
+    DTG    S= 178  I=  36  R=  22  HC-S=178  HC-R=22
+    S=178  I=36  R=22  |  HC-S=178  HC-R=22  |  CV=1x3=3 [limited]  [very_limited]
+    Fold  1/3  AUROC=0.9167  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.55)=0.967  ep=1
+    Fold  2/3  AUROC=0.8305  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=1
+    Fold  3/3  AUROC=0.6416  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=2
+
+  DTG  [1x3=3 [limited]]  [very_limited]
+    S=178  I=36  R=22
+    AUROC:           0.7963 +/- 0.1149
+    AUPRC:           0.5496
+    @ threshold=0.5: Sens=1.0000  Spec=0.0000  F1=0.1981
+    @ optimal thresh(0.25): Sens=0.8095  Spec=0.3222  F1=0.3017
+    NOTE: very_limited — treat results with caution
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: BIC
+    BIC    S= 166  I=  19  R=  12  HC-S=166  HC-R=12
+    S=166  I=19  R=12  |  HC-S=166  HC-R=12  |  CV=1x3=3 [limited]  [very_limited]
+    Fold  1/3  AUROC=0.9241  Sens=1.000  Spec@0.5=0.768  Spec@opt(0.60)=0.911  ep=11
+    Fold  2/3  AUROC=0.9364  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=1
+    Fold  3/3  AUROC=0.9455  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=1
+
+  BIC  [1x3=3 [limited]]  [very_limited]
+    S=166  I=19  R=12
+    AUROC:           0.9353 +/- 0.0087
+    AUPRC:           0.3991
+    @ threshold=0.5: Sens=1.0000  Spec=0.2560  F1=0.2116
+    @ optimal thresh(0.27): Sens=0.9167  Spec=0.3036  F1=0.2513
+    NOTE: very_limited — treat results with caution
+
+  ────────────────────────────────────────────────────────────────────
+  Drug: CAB
+    CAB    S= 121  I=  32  R=  20  HC-S=121  HC-R=20
+    S=121  I=32  R=20  |  HC-S=121  HC-R=20  |  CV=1x3=3 [limited]  [very_limited]
+    Fold  1/3  AUROC=0.8902  Sens=1.000  Spec@0.5=0.415  Spec@opt(0.55)=0.951  ep=7
+    Fold  2/3  AUROC=0.8750  Sens=1.000  Spec@0.5=0.000  Spec@opt(0.10)=0.000  ep=1
+    Fold  3/3  AUROC=0.8964  Sens=0.857  Spec@0.5=0.850  Spec@opt(0.40)=0.625  ep=19
+
+  CAB  [1x3=3 [limited]]  [very_limited]
+    S=121  I=32  R=20
+    AUROC:           0.8872 +/- 0.0090
+    AUPRC:           0.6841
+    @ threshold=0.5: Sens=0.9524  Spec=0.4215  F1=0.4081
+    @ optimal thresh(0.35): Sens=0.8413  Spec=0.5254  F1=0.4515
+    NOTE: very_limited — treat results with caution
+
+======================================================================
+CELL 10: RESULTS
+======================================================================
+gnn_results.csv      (24 drugs)
+gnn_fold_details.csv (270 fold rows)
+
+======================================================================
+FINAL SUMMARY — ALL 24 DRUGS
+======================================================================
+Drug  Class     S     I     R     AUROC  Sens@.5  Spec@.5  Spec@opt           CV Note
+----------------------------------------------------------------------------------------------------
+FPV   PI      795   367   302    0.9900   0.9978   0.8721    0.8746       3x5=15 ok
+ATV   PI      456   191   383    0.9935   0.9800   0.9138    0.8941       3x5=15 ok
+IDV   PI      747   346   451    0.9925   0.9948   0.8928    0.8995       3x5=15 ok
+LPV   PI      647   205   500    0.9933   0.9920   0.9428    0.9253       3x5=15 ok
+NFV   PI      635   315   618    0.9928   0.9887   0.9260    0.9249       3x5=15 ok
+SQV   PI      894   244   420    0.9894   0.9762   0.8806    0.8926       3x5=15 ok
+TPV   PI      611   176    55    0.9589   0.9821   0.7180    0.7972        3x3=9 ok
+DRV   PI      449   127    96    0.9850   1.0000   0.7713    0.8693        3x3=9 ok
+3TC   NRTI    745   323  1026    0.9841   0.9763   0.8752    0.8242       3x5=15 ok
+ABC   NRTI    850   902   243    0.9690   0.9918   0.7204    0.7329       3x5=15 ok
+AZT   NRTI   1181   494   415    0.9599   0.9695   0.7900    0.8016       3x5=15 ok
+D4T   NRTI   1322   573   193    0.9469   0.9827   0.6261    0.7516       3x5=15 ok
+DDI   NRTI   1557   500    47    0.9407   0.9861   0.4297    0.6962        3x3=9 limited
+TDF   NRTI   1096   477   133    0.9409   0.9701   0.6603    0.7032       3x5=15 ok
+EFV   NNRTI   790   233   432    0.9508   0.9034   0.8295    0.8544       3x5=15 ok
+NVP   NNRTI   698   138   602    0.9657   0.9313   0.8678    0.8458       3x5=15 ok
+ETR   NNRTI   442   136    53    0.8688   0.8787   0.5040    0.6233        3x3=9 ok
+RPV   NNRTI   115    63    36    0.7876   0.9907   0.2862    0.3745        3x3=9 limited
+DOR   NNRTI    27    34    26    0.7608   1.0000   0.2222    0.1852 1x3=3 [limited] very_limited
+RAL   INI     311    19    96    0.9856   0.8958   0.8851    0.8722        3x3=9 ok
+EVG   INI     282    25    89    0.9809   0.9737   0.7589    0.7447        3x3=9 ok
+DTG   INI     178    36    22    0.7963   1.0000   0.0000    0.3222 1x3=3 [limited] very_limited
+BIC   INI     166    19    12    0.9353   1.0000   0.2560    0.3036 1x3=3 [limited] very_limited
+CAB   INI     121    32    20    0.8872   0.9524   0.4215    0.5254 1x3=3 [limited] very_limited
+
+Drugs with proper CV:   24/24
+Drugs (train_eval):     0/24  [excluded from class means below — in-sample estimates]
+Insufficient data:      0/24
+
+Per-class mean AUROC (proper CV drugs only):
+  PI   : mean AUROC = 0.9869  (8 drugs)
+  NRTI : mean AUROC = 0.9569  (6 drugs)
+  NNRTI: mean AUROC = 0.8667  (5 drugs)
+  INI  : mean AUROC = 0.9171  (5 drugs)
+
+======================================================================
+COMPLETE. Outputs in: /kaggle/working/gnn_results
+  gnn_results.csv      — per-drug aggregated metrics (all 24 drugs)
+  gnn_fold_details.csv — per-fold raw metrics
+=====================================================================

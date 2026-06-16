@@ -1,0 +1,314 @@
+[Running] python -u "c:\Users\jeevi\Downloads\HIV\5_ml\ml.py"
+======================================================================
+TASK 4: ML Classifiers, Ablation, SHAP, Subtype Evaluation
+======================================================================
+Curated CSV: c:\Users\jeevi\Downloads\HIV\5_ml\curated
+Embeddings:  c:\Users\jeevi\Downloads\HIV\5_ml\embeddings
+GNN results: c:\Users\jeevi\Downloads\HIV\5_ml\gnn_results\gnn_results.csv
+Output:      c:\Users\jeevi\Downloads\HIV\5_ml\task4_results
+
+======================================================================
+PART A: ABLATION STUDY
+======================================================================
+C1 Binary mutation vector  (Steiner 2020 baseline)
+C2 ESM-2 F1 only           (global mean embedding)
+C3 ESM-2 F1 + F2           (add mutant-position mean)
+C4 ESM-2 F1 + F2 + F3     (add delta   full ESM-2 features)
+C5 Full GNN                (from Task 3 Kaggle results)
+
+GNN results loaded: 24 drugs
+
+  PI
+  PI: 1602 seqs  emb=3840-dim  mutations=352 unique
+    FPV  : C1=0.9881  C2=0.9656  C3=0.9851  C4=0.9836  C5=0.99
+    ATV  : C1=0.9931  C2=0.9782  C3=0.9892  C4=0.9873  C5=0.9935
+    IDV  : C1=0.9916  C2=0.9861  C3=0.9929  C4=0.9931  C5=0.9925
+    LPV  : C1=0.9948  C2=0.9887  C3=0.9948  C4=0.9943  C5=0.9933
+    NFV  : C1=0.9920  C2=0.9893  C3=0.9920  C4=0.9919  C5=0.9928
+    SQV  : C1=0.9847  C2=0.9672  C3=0.9755  C4=0.9737  C5=0.9894
+    TPV  : C1=0.9594  C2=0.8779  C3=0.9415  C4=0.9350  C5=0.9589
+    DRV  : C1=0.9880  C2=0.9303  C3=0.9708  C4=0.9661  C5=0.985
+
+  NRTI
+  NRTI: 2150 seqs  emb=3840-dim  mutations=979 unique
+    3TC  : C1=0.9839  C2=0.9266  C3=0.9412  C4=0.9423  C5=0.9841
+    ABC  : C1=0.9671  C2=0.9228  C3=0.9612  C4=0.9599  C5=0.969
+    AZT  : C1=0.9640  C2=0.8919  C3=0.9365  C4=0.9352  C5=0.9599
+    D4T  : C1=0.9488  C2=0.8745  C3=0.9154  C4=0.9134  C5=0.9469
+    DDI  : C1=0.9599  C2=0.6737  C3=0.7598  C4=0.7573  C5=0.9407
+    TDF  : C1=0.9342  C2=0.8268  C3=0.8841  C4=0.8812  C5=0.9409
+
+  NNRTI
+  NNRTI: 1564 seqs  emb=3840-dim  mutations=917 unique
+    EFV  : C1=0.9835  C2=0.8231  C3=0.9138  C4=0.9058  C5=0.9508
+    NVP  : C1=0.9871  C2=0.8201  C3=0.8948  C4=0.8863  C5=0.9657
+    ETR  : C1=0.9052  C2=0.7963  C3=0.8337  C4=0.8366  C5=0.8688
+    RPV  : C1=0.8621  C2=0.8391  C3=0.8673  C4=0.8575  C5=0.7876
+    DOR  : C1=0.7850  C2=0.6975  C3=0.7881  C4=0.7721  C5=0.7608
+
+  INI
+  INI: 532 seqs  emb=3840-dim  mutations=416 unique
+    RAL  : C1=0.9923  C2=0.9867  C3=0.9913  C4=0.9902  C5=0.9856
+    EVG  : C1=0.9859  C2=0.9809  C3=0.9884  C4=0.9853  C5=0.9809
+    DTG  : C1=0.8588  C2=0.8591  C3=0.8906  C4=0.8923  C5=0.7963
+    BIC  : C1=0.9543  C2=0.9504  C3=0.9595  C4=0.9580  C5=0.9353
+    CAB  : C1=0.8245  C2=0.9030  C3=0.9003  C4=0.9168  C5=0.8872
+
+Ablation: 24 drugs saved
+Mean AUROC per config:
+  C1 Binary         : 0.9495 (n=24)
+  C2 F1             : 0.8940 (n=24)
+  C3 F1+F2          : 0.9278 (n=24)
+  C4 Full ESM-2     : 0.9256 (n=24)
+  C5 GNN            : 0.9398 (n=24)
+
+======================================================================
+PART B: ML CLASSIFIERS
+======================================================================
+
+  PI
+  PI: 1602 seqs  emb=3840-dim  mutations=352 unique
+
+    FPV   [3x5=15]  HC-R=302  HC-S=795
+      RF=0.9836  SVM=0.9850  XGB=0.9915  MLP=0.9865
+
+    ATV   [3x5=15]  HC-R=383  HC-S=456
+      RF=0.9873  SVM=0.9940  XGB=0.9928  MLP=0.9909
+
+    IDV   [3x5=15]  HC-R=451  HC-S=747
+      RF=0.9931  SVM=0.9888  XGB=0.9938  MLP=0.9922
+
+    LPV   [3x5=15]  HC-R=500  HC-S=647
+      RF=0.9943  SVM=0.9942  XGB=0.9951  MLP=0.9919
+
+    NFV   [3x5=15]  HC-R=618  HC-S=635
+
+[Done] exited with code=1 in 8313.245 seconds
+
+[Running] python -u "c:\Users\jeevi\Downloads\HIV\5_ml\ml_new.py"
+======================================================================
+TASK 4 FAST   Parts B to F
+======================================================================
+Output: c:\Users\jeevi\Downloads\HIV\5_ml\task4_results
+GNN results: 24 drugs
+
+======================================================================
+PART B: ML CLASSIFIERS (RF + XGB, 5-fold)
+======================================================================
+
+  PI
+  PI: 1602 seqs
+    FPV  : RF=0.9822  XGB=0.9910
+    ATV  : RF=0.9879  XGB=0.9918
+    IDV  : RF=0.9915  XGB=0.9925
+    LPV  : RF=0.9949  XGB=0.9945
+    NFV  : RF=0.9915  XGB=0.9937
+    SQV  : RF=0.9737  XGB=0.9844
+    TPV  : RF=0.9415  XGB=0.9607
+    DRV  : RF=0.9721  XGB=0.9880
+
+  NRTI
+  NRTI: 2150 seqs
+    3TC  : RF=0.9373  XGB=0.9668
+    ABC  : RF=0.9594  XGB=0.9703
+    AZT  : RF=0.9342  XGB=0.9491
+    D4T  : RF=0.9090  XGB=0.9376
+    DDI  : RF=0.7628  XGB=0.9310
+    TDF  : RF=0.8790  XGB=0.9383
+
+  NNRTI
+  NNRTI: 1564 seqs
+    EFV  : RF=0.8978  XGB=0.9308
+    NVP  : RF=0.8786  XGB=0.9212
+    ETR  : RF=0.8317  XGB=0.8914
+    RPV  : RF=0.8793  XGB=0.8696
+    DOR  : RF=0.6920  XGB=0.6827
+
+  INI
+  INI: 532 seqs
+    RAL  : RF=0.9901  XGB=0.9887
+    EVG  : RF=0.9886  XGB=0.9873
+    DTG  : RF=0.8928  XGB=0.9159
+    BIC  : RF=0.9652  XGB=0.9464
+    CAB  : RF=0.9381  XGB=0.8883
+
+ML results: 24 drugs saved
+  Mean RF AUROC: 0.9238
+  Mean XGB AUROC: 0.9422
+
+======================================================================
+PART C: SHAP EXPLAINABILITY
+======================================================================
+  PI/FPV... F1=31.2% F2=34.6% F3=34.2%
+FAILED: only length-1 arrays can be converted to Python scalars
+  PI/ATV... F1=35.0% F2=25.8% F3=39.2%
+FAILED: only length-1 arrays can be converted to Python scalars
+  PI/IDV... F1=34.9% F2=26.3% F3=38.8%
+FAILED: only length-1 arrays can be converted to Python scalars
+  PI/LPV... F1=35.0% F2=26.4% F3=38.6%
+FAILED: only length-1 arrays can be converted to Python scalars
+  PI/NFV... F1=33.8% F2=26.1% F3=40.1%
+FAILED: only length-1 arrays can be converted to Python scalars
+  PI/SQV... F1=31.4% F2=27.5% F3=41.1%
+FAILED: only length-1 arrays can be converted to Python scalars
+  PI/TPV... F1=24.3% F2=43.9% F3=31.8%
+FAILED: only length-1 arrays can be converted to Python scalars
+  PI/DRV... F1=27.3% F2=42.9% F3=29.8%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NRTI/3TC... F1=34.6% F2=34.1% F3=31.3%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NRTI/ABC... F1=24.1% F2=51.2% F3=24.7%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NRTI/AZT... F1=19.4% F2=58.5% F3=22.1%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NRTI/D4T... F1=20.9% F2=55.2% F3=23.9%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NRTI/DDI... F1=28.0% F2=42.0% F3=30.0%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NRTI/TDF... F1=24.0% F2=52.3% F3=23.6%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NNRTI/EFV... F1=22.7% F2=51.5% F3=25.8%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NNRTI/NVP... F1=23.3% F2=47.6% F3=29.0%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NNRTI/ETR... F1=37.4% F2=26.7% F3=35.9%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NNRTI/RPV... F1=38.2% F2=24.9% F3=36.8%
+FAILED: only length-1 arrays can be converted to Python scalars
+  NNRTI/DOR... F1=36.4% F2=29.6% F3=34.0%
+FAILED: only length-1 arrays can be converted to Python scalars
+  INI/RAL... F1=44.2% F2=21.8% F3=34.0%
+FAILED: only length-1 arrays can be converted to Python scalars
+  INI/EVG... F1=42.5% F2=25.0% F3=32.5%
+FAILED: only length-1 arrays can be converted to Python scalars
+  INI/DTG... F1=44.1% F2=21.9% F3=34.0%
+FAILED: only length-1 arrays can be converted to Python scalars
+  INI/BIC... F1=49.9% F2=14.5% F3=35.6%
+FAILED: only length-1 arrays can be converted to Python scalars
+  INI/CAB... F1=42.8% F2=21.5% F3=35.7%
+FAILED: only length-1 arrays can be converted to Python scalars
+
+SHAP: 0 rows saved
+
+======================================================================
+PART D: SUBTYPE-STRATIFIED EVALUATION
+======================================================================
+  PI: 1602 seqs
+  FPV  : B=0.9858  nonB=0.9693  gap=-0.0165  [B:S=709R=291 nonB:S=86R=11]
+  ATV  : B=0.9872  nonB=0.9833  gap=-0.0040  [B:S=418R=372 nonB:S=38R=11]
+  IDV  : B=0.9915  nonB=0.9945  gap=+0.0030  [B:S=663R=437 nonB:S=84R=14]
+  LPV  : B=0.9926  nonB=0.9960  gap=+0.0033  [B:S=574R=483 nonB:S=73R=17]
+  NFV  : B=0.9900  nonB=0.9851  gap=-0.0049  [B:S=552R=603 nonB:S=83R=15]
+  SQV  : B=0.9774  nonB=0.9861  gap=+0.0086  [B:S=806R=409 nonB:S=88R=11]
+  NRTI: 2150 seqs
+  3TC  : B=0.9536  nonB=0.8106  gap=-0.1430  [B:S=679R=1004 nonB:S=66R=22]
+  ABC  : B=0.9675  nonB=0.9470  gap=-0.0205  [B:S=784R=240 nonB:S=66R=3]
+  AZT  : B=0.9423  nonB=0.8124  gap=-0.1300  [B:S=1106R=408 nonB:S=75R=7]
+  D4T  : B=0.9431  nonB=0.8238  gap=-0.1193  [B:S=1252R=190 nonB:S=70R=3]
+  TDF  : B=0.9080  nonB=0.7647  gap=-0.1433  [B:S=1045R=129 nonB:S=51R=4]
+  NNRTI: 1564 seqs
+  EFV  : B=0.8951  nonB=0.7687  gap=-0.1264  [B:S=722R=421 nonB:S=68R=11]
+  NVP  : B=0.8746  nonB=0.8245  gap=-0.0501  [B:S=637R=585 nonB:S=61R=17]
+  INI: 532 seqs
+  RAL  : B=0.9963  nonB=0.9107  gap=-0.0856  [B:S=286R=81 nonB:S=25R=15]
+  EVG  : B=0.9903  nonB=0.9218  gap=-0.0686  [B:S=261R=75 nonB:S=21R=14]
+  DTG  : B=0.8810  nonB=0.9444  gap=+0.0634  [B:S=115R=15 nonB:S=63R=7]
+  CAB  : B=0.9612  nonB=1.0000  gap=+0.0388  [B:S=78R=14 nonB:S=43R=6]
+
+Subtype: 17 drugs saved
+Mean B AUROC:    0.9551
+Mean nonB AUROC: 0.9084
+Mean gap:        -0.0468
+
+======================================================================
+PART E: COMPARISON VS STEINER 2020
+======================================================================
+Drug  Class  Steiner      RF     XGB     GNN   ImpGNN
+--------------------------------------------------------
+FPV   PI      0.9240  0.9822  0.9910  0.9900  +0.0660
+ATV   PI      0.9480  0.9879  0.9918  0.9935  +0.0455
+IDV   PI      0.9750  0.9915  0.9925  0.9925  +0.0175
+LPV   PI      0.9620  0.9949  0.9945  0.9933  +0.0313
+NFV   PI      0.9770  0.9915  0.9937  0.9928  +0.0158
+SQV   PI      0.9430  0.9737  0.9844  0.9894  +0.0464
+TPV   PI      0.8940  0.9415  0.9607  0.9589  +0.0649
+DRV   PI      0.8950  0.9721  0.9880  0.9850  +0.0900
+3TC   NRTI    0.9740  0.9373  0.9668  0.9841  +0.0101
+ABC   NRTI    0.8900  0.9594  0.9703  0.9690  +0.0790
+AZT   NRTI    0.9100  0.9342  0.9491  0.9599  +0.0499
+D4T   NRTI    0.8320  0.9090  0.9376  0.9469  +0.1149
+DDI   NRTI    0.8480  0.7628  0.9310  0.9407  +0.0927
+TDF   NRTI    0.8680  0.8790  0.9383  0.9409  +0.0729
+EFV   NNRTI   0.9300  0.8978  0.9308  0.9508  +0.0208
+NVP   NNRTI   0.9660  0.8786  0.9212  0.9657  -0.0003
+ETR   NNRTI   0.8810  0.8317  0.8914  0.8688  -0.0122
+RPV   NNRTI   0.7500  0.8793  0.8696  0.7876  +0.0376
+DOR   NNRTI     N/A   0.6920  0.6827  0.7608     N/A 
+RAL   INI       N/A   0.9901  0.9887  0.9856     N/A 
+EVG   INI       N/A   0.9886  0.9873  0.9809     N/A 
+DTG   INI       N/A   0.8928  0.9159  0.7963     N/A 
+BIC   INI       N/A   0.9652  0.9464  0.9353     N/A 
+CAB   INI       N/A   0.9381  0.8883  0.8872     N/A 
+
+Mean GNN improvement: +0.0468 (18 drugs)
+
+======================================================================
+PART F: MUTATION CLASSIFICATION + EPISTASIS
+======================================================================
+  PI: 1602 seqs
+  FPV  : top pair L63P+L90M (182/302 res seqs)
+  ATV  : top pair L63P+L90M (237/383 res seqs)
+  IDV  : top pair L63P+L90M (272/451 res seqs)
+  LPV  : top pair L63P+L90M (288/500 res seqs)
+  NFV  : top pair L63P+L90M (376/618 res seqs)
+  SQV  : top pair L63P+L90M (261/420 res seqs)
+  TPV  : top pair L63P+L90M (40/55 res seqs)
+  DRV  : top pair L63P+L90M (66/96 res seqs)
+  NRTI: 2150 seqs
+  3TC  : top pair A184V+M41L (518/1026 res seqs)
+  ABC  : top pair A184V+M41L (146/243 res seqs)
+  AZT  : top pair M41L+R215Y (264/415 res seqs)
+  D4T  : top pair K210W+M41L (128/193 res seqs)
+  DDI  : top pair K116Y+P151M (30/47 res seqs)
+  TDF  : top pair K210W+M41L (87/133 res seqs)
+  NNRTI: 1564 seqs
+  EFV  : top pair A184V+L103N (116/432 res seqs)
+  NVP  : top pair A184V+L103N (157/602 res seqs)
+  ETR  : top pair A184V+S179I (13/53 res seqs)
+  RPV  : top pair A184V+L103N (7/36 res seqs)
+  DOR  : top pair A184V+E227C (4/26 res seqs)
+  INI: 532 seqs
+  RAL  : top pair T97A+Y143R (6/96 res seqs)
+  EVG  : top pair N155H+T97A (4/89 res seqs)
+  DTG  : top pair Q148H+T97A (7/22 res seqs)
+  BIC  : top pair Q148H+T97A (4/12 res seqs)
+  CAB  : top pair Q148H+T97A (5/20 res seqs)
+
+Mutation counts: 5848 rows
+Epistasis pairs: 236 rows
+
+======================================================================
+GENERATING FIGURES
+======================================================================
+  Summary figure saved
+  Ablation figure saved
+  Mutation distribution figure saved
+
+======================================================================
+TASK 4 COMPLETE
+======================================================================
+
+All outputs: c:\Users\jeevi\Downloads\HIV\5_ml\task4_results/
+
+  ablation_results.csv        already done (Part A from earlier run)
+  ml_results.csv              RF + XGB per drug
+  shap_results.csv            SHAP importance
+  shap_plots/                 per-drug SHAP charts
+  subtype_stratified.csv      B vs non-B
+  steiner_comparison.csv      vs Steiner 2020
+  mutation_counts.csv         major/minor per sequence
+  epistasis_pairs.csv         co-occurring mutation pairs
+  task4_master.csv            everything merged
+  figures/task4_summary_figure.png
+  figures/ablation_figure.png
+  figures/mutation_distribution.png

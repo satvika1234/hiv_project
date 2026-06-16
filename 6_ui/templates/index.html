@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIV Drug Resistance Predictor</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f2f5; color:#1a1a2e; }
+header { background:#0f172a; padding:16px 36px; display:flex; align-items:center; gap:16px; border-bottom:3px solid #dc2626; }
+.logo{width:38px;height:38px;background:#dc2626;border-radius:8px;}
+header h1{font-size:1.1rem;color:#fff;} header p{font-size:.72rem;color:#64748b;}
+.page{max-width:1180px;margin:0 auto;padding:28px 20px;display:grid;grid-template-columns:380px 1fr;gap:22px;}
+.card{background:#fff;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.card-title{font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#94a3b8;margin-bottom:14px;}
+textarea{width:100%;height:170px;border:1.5px solid #e2e8f0;border-radius:7px;padding:12px 14px;font-family:monospace;}
+.btn{width:100%;margin-top:14px;padding:11px;background:#dc2626;color:#fff;border:none;border-radius:7px;cursor:pointer;}
+.btn.secondary{background:#0ea5e9;margin-top:10px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{padding:3px 10px;border-radius:20px;font-size:.75rem;font-family:monospace;}
+.chip-major{background:#fee2e2;color:#991b1b;}
+.chip-minor{background:#ffe4e6;color:#be123c;}
+.chip-poly{background:#fef9c3;color:#713f12;}
+.chip-other{background:#f1f5f9;color:#475569;}
+.table{width:100%;border-collapse:collapse;font-size:.78rem;}
+.table th,.table td{padding:6px;border-bottom:1px solid #f1f5f9;text-align:left;}
+.badge{padding:2px 9px;border-radius:10px;font-size:.68rem;font-weight:800;}
+.badge-S{background:#dcfce7;color:#15803d;}
+.badge-I{background:#fef3c7;color:#b45309;}
+.badge-R{background:#fee2e2;color:#b91c1c;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"></div>
+  <div>
+    <h1>HIV Drug Resistance Predictor</h1>
+    <p>ESM‑2 + GNN · Genotypic resistance analysis</p>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- LEFT -->
+  <div>
+    <div class="card">
+      <div class="card-title">Input Sequence</div>
+      <textarea id="seqInput" placeholder="Paste HIV-1 amino acid sequence here..."></textarea>
+      <input id="subtypeInput" placeholder="Subtype (optional, e.g. A, C, CRF01_AE)" style="width:100%;margin-top:10px;padding:8px;border:1px solid #e2e8f0;border-radius:6px;">
+      <button class="btn" id="predictBtn" onclick="runPrediction()">Analyse Sequence</button>
+      <button class="btn secondary" id="downloadBtn" onclick="downloadJSON()" disabled>Download JSON</button>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div id="results-panel">
+    <div class="card" id="emptyState">
+      <div class="card-title">No Results</div>
+      <p>Paste a sequence and run prediction.</p>
+    </div>
+    <div id="dynResults" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+let META = null;
+let LAST_RESULT = null;
+
+fetch("/metadata").then(r=>r.json()).then(d=>META=d);
+
+function runPrediction(){
+  const seq = document.getElementById("seqInput").value.trim();
+  const subtype = document.getElementById("subtypeInput").value.trim();
+  if(!seq){alert("Paste a sequence");return;}
+  fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({sequence:seq, subtype:subtype})})
+  .then(r=>r.json()).then(d=>{
+    if(d.error){alert(d.error);return;}
+    LAST_RESULT = d;
+    document.getElementById("downloadBtn").disabled = false;
+    renderResults(d);
+  });
+}
+
+function downloadJSON(){
+  if(!LAST_RESULT){alert("Run a prediction first.");return;}
+  const blob = new Blob([JSON.stringify(LAST_RESULT, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "hiv_prediction.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function renderResults(d){
+  document.getElementById("emptyState").style.display="none";
+  const panel=document.getElementById("dynResults");
+  panel.style.display="block";
+  panel.innerHTML = "";
+
+  panel.appendChild(infoCard(d));
+  panel.appendChild(polymorphismCard(d));
+  panel.appendChild(mutationCard(d));
+  panel.appendChild(cooccurrenceCard(d));
+  panel.appendChild(epistasisCard(d));
+  panel.appendChild(drugCard(d.predictions));
+  panel.appendChild(subtypePerfCard(d.predictions));
+}
+
+function infoCard(d){
+  const div=document.createElement("div"); div.className="card";
+  div.innerHTML = `
+    <div class="card-title">Sequence Overview</div>
+    <p><b>Enzyme:</b> ${d.enzyme} (${d.enzyme_name})</p>
+    <p><b>Subtype:</b> <span style="color:#dc2626;font-weight:700">${d.subtype}</span>
+       <span style="color:#64748b">(${d.subtype_region})</span></p>
+    <p><b>Mutations:</b> ${d.mutations.length} total —
+       Major ${d.n_major}, Minor ${d.n_minor}, Polymorphism ${d.n_poly}, Accessory ${d.n_other}</p>
+    <p><b>Feature Source:</b> ${d.feature_source}</p>
+  `;
+  return div;
+}
+
+function polymorphismCard(d){
+  const div=document.createElement("div"); div.className="card";
+  const pres = d.subtype_polymorphisms_present || [];
+  div.innerHTML = `
+    <div class="card-title">Subtype Polymorphisms (${d.subtype})</div>
+    <p><b>Present:</b> ${pres.length}</p>
+    <div class="chips">
+      ${pres.length ? pres.map(p=>`<span class="chip chip-poly">${p.name}</span>`).join("") 
+        : "<span style='color:#94a3b8'>No subtype polymorphisms detected</span>"}
+    </div>
+  `;
+  return div;
+}
+
+function mutationCard(d){
+  const div=document.createElement("div"); div.className="card";
+  const major=d.mutations.filter(m=>m.class=="Major DRM");
+  const minor=d.mutations.filter(m=>m.class=="Minor DRM");
+  const poly=d.mutations.filter(m=>m.class=="Natural Polymorphism");
+  const other=d.mutations.filter(m=>m.class=="Accessory");
+
+  div.innerHTML = `
+    <div class="card-title">Mutations vs HXB2</div>
+    <div><b>Major DRM</b></div>
+    <div class="chips">${major.map(m=>`<span class="chip chip-major">${m.name}</span>`).join("") || "None"}</div>
+    <div style="margin-top:8px;"><b>Minor DRM</b></div>
+    <div class="chips">${minor.map(m=>`<span class="chip chip-minor">${m.name}</span>`).join("") || "None"}</div>
+    <div style="margin-top:8px;"><b>Natural Polymorphism</b></div>
+    <div class="chips">${poly.map(m=>`<span class="chip chip-poly">${m.name}</span>`).join("") || "None"}</div>
+    <div style="margin-top:8px;"><b>Accessory</b></div>
+    <div class="chips">${other.map(m=>`<span class="chip chip-other">${m.name}</span>`).join("") || "None"}</div>
+  `;
+  return div;
+}
+
+function epistasisCard(d){
+  const div=document.createElement("div"); div.className="card";
+  let pairs=[];
+  d.predictions.forEach(p=>{
+    (p.epistasis||[]).forEach(e=>pairs.push({...e,drug:p.drug}));
+  });
+  div.innerHTML = `
+    <div class="card-title">Epistasis (Co‑Resistance Pairs)</div>
+    ${pairs.length?pairs.map(p=>`<div>${p.mutation_A}+${p.mutation_B} (${p.drug})</div>`).join(""):"No epistasis pairs detected."}
+  `;
+  return div;
+}
+
+function cooccurrenceCard(d){
+  const div=document.createElement("div"); div.className="card";
+  const rows = d.cooccurrence_predictions || [];
+  div.innerHTML = `
+    <div class="card-title">Predicted Co-occurring Mutations</div>
+    ${rows.length ? `
+      <table class="table">
+        <tr><th>Drug</th><th>Detected</th><th>Likely partner</th><th>Chance</th><th>Evidence</th></tr>
+        ${rows.map(r=>`
+          <tr>
+            <td>${r.drug}</td>
+            <td><span class="chip chip-major">${r.trigger_mutation}</span></td>
+            <td><span class="chip chip-minor">${r.predicted_co_mutation}</span></td>
+            <td><b>${r.chance_percent}%</b></td>
+            <td>${r.co_occur_count}/${r.n_resistant} resistant seqs</td>
+          </tr>`).join("")}
+      </table>
+      <p style="margin-top:8px;color:#64748b;font-size:.72rem;">
+        Chance is the observed co-occurrence frequency among resistant training sequences for that drug.
+      </p>` : "No likely co-occurring partner mutations found for the detected mutations."}
+  `;
+  return div;
+}
+
+function drugCard(preds){
+  const div=document.createElement("div"); div.className="card";
+  div.innerHTML = `<div class="card-title">Drug Predictions</div>` +
+    preds.map(p=>`
+      <div style="margin-bottom:6px;">
+        <b>${p.drug}</b> (${p.drug_class}) —
+        <span class="badge badge-${p.label[0]}">${p.label}</span>
+        <span style="color:#64748b">(${Math.round(p.probability*100)}%)</span>
+      </div>`).join("");
+  return div;
+}
+
+function subtypePerfCard(preds){
+  const div=document.createElement("div"); div.className="card";
+  let rows=preds.map(p=>{
+    const sp=p.subtype_perf||{};
+    return `<tr>
+      <td>${p.drug}</td>
+      <td>${sp.auroc_B ?? "N/A"}</td>
+      <td>${sp.auroc_nonB ?? "N/A"}</td>
+      <td>${sp.gap ?? "N/A"}</td>
+    </tr>`;
+  }).join("");
+  div.innerHTML = `
+    <div class="card-title">Subtype B vs Non‑B Performance</div>
+    <table class="table">
+      <tr><th>Drug</th><th>B AUROC</th><th>Non‑B AUROC</th><th>Gap</th></tr>
+      ${rows}
+    </table>`;
+  return div;
+}
+</script>
+
+</body>
+</html>

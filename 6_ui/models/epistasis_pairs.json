@@ -1,0 +1,1010 @@
+{
+  "3TC": [
+    {
+      "pair": "A184V+M41L",
+      "mutation_A": "A184V",
+      "mutation_B": "M41L",
+      "freq": 0.5049,
+      "count": 518,
+      "n_resistant": 1026
+    },
+    {
+      "pair": "A184V+R215Y",
+      "mutation_A": "A184V",
+      "mutation_B": "R215Y",
+      "freq": 0.4483,
+      "count": 460,
+      "n_resistant": 1026
+    },
+    {
+      "pair": "M41L+R215Y",
+      "mutation_A": "M41L",
+      "mutation_B": "R215Y",
+      "freq": 0.424,
+      "count": 435,
+      "n_resistant": 1026
+    },
+    {
+      "pair": "A184V+D67N",
+      "mutation_A": "A184V",
+      "mutation_B": "D67N",
+      "freq": 0.4006,
+      "count": 411,
+      "n_resistant": 1026
+    },
+    {
+      "pair": "A184V+K210W",
+      "mutation_A": "A184V",
+      "mutation_B": "K210W",
+      "freq": 0.3343,
+      "count": 343,
+      "n_resistant": 1026
+    }
+  ],
+  "ABC": [
+    {
+      "pair": "A184V+M41L",
+      "mutation_A": "A184V",
+      "mutation_B": "M41L",
+      "freq": 0.6008,
+      "count": 146,
+      "n_resistant": 243
+    },
+    {
+      "pair": "K210W+M41L",
+      "mutation_A": "K210W",
+      "mutation_B": "M41L",
+      "freq": 0.5885,
+      "count": 143,
+      "n_resistant": 243
+    },
+    {
+      "pair": "M41L+R215Y",
+      "mutation_A": "M41L",
+      "mutation_B": "R215Y",
+      "freq": 0.5885,
+      "count": 143,
+      "n_resistant": 243
+    },
+    {
+      "pair": "K210W+R215Y",
+      "mutation_A": "K210W",
+      "mutation_B": "R215Y",
+      "freq": 0.5473,
+      "count": 133,
+      "n_resistant": 243
+    },
+    {
+      "pair": "A184V+R215Y",
+      "mutation_A": "A184V",
+      "mutation_B": "R215Y",
+      "freq": 0.5062,
+      "count": 123,
+      "n_resistant": 243
+    }
+  ],
+  "ATV": [
+    {
+      "pair": "L63P+L90M",
+      "mutation_A": "L63P",
+      "mutation_B": "L90M",
+      "freq": 0.6188,
+      "count": 237,
+      "n_resistant": 383
+    },
+    {
+      "pair": "A71V+L63P",
+      "mutation_A": "A71V",
+      "mutation_B": "L63P",
+      "freq": 0.5901,
+      "count": 226,
+      "n_resistant": 383
+    },
+    {
+      "pair": "L63P+M36I",
+      "mutation_A": "L63P",
+      "mutation_B": "M36I",
+      "freq": 0.5379,
+      "count": 206,
+      "n_resistant": 383
+    },
+    {
+      "pair": "I62V+L63P",
+      "mutation_A": "I62V",
+      "mutation_B": "L63P",
+      "freq": 0.5222,
+      "count": 200,
+      "n_resistant": 383
+    },
+    {
+      "pair": "I54V+L63P",
+      "mutation_A": "I54V",
+      "mutation_B": "L63P",
+      "freq": 0.4648,
+      "count": 178,
+      "n_resistant": 383
+    }
+  ],
+  "AZT": [
+    {
+      "pair": "M41L+R215Y",
+      "mutation_A": "M41L",
+      "mutation_B": "R215Y",
+      "freq": 0.6361,
+      "count": 264,
+      "n_resistant": 415
+    },
+    {
+      "pair": "K210W+M41L",
+      "mutation_A": "K210W",
+      "mutation_B": "M41L",
+      "freq": 0.6169,
+      "count": 256,
+      "n_resistant": 415
+    },
+    {
+      "pair": "K210W+R215Y",
+      "mutation_A": "K210W",
+      "mutation_B": "R215Y",
+      "freq": 0.5783,
+      "count": 240,
+      "n_resistant": 415
+    },
+    {
+      "pair": "D67N+M41L",
+      "mutation_A": "D67N",
+      "mutation_B": "M41L",
+      "freq": 0.5735,
+      "count": 238,
+      "n_resistant": 415
+    },
+    {
+      "pair": "D67N+R215Y",
+      "mutation_A": "D67N",
+      "mutation_B": "R215Y",
+      "freq": 0.4554,
+      "count": 189,
+      "n_resistant": 415
+    }
+  ],
+  "BIC": [
+    {
+      "pair": "Q148H+T97A",
+      "mutation_A": "Q148H",
+      "mutation_B": "T97A",
+      "freq": 0.3333,
+      "count": 4,
+      "n_resistant": 12
+    },
+    {
+      "pair": "Q148K+S147G",
+      "mutation_A": "Q148K",
+      "mutation_B": "S147G",
+      "freq": 0.1667,
+      "count": 2,
+      "n_resistant": 12
+    },
+    {
+      "pair": "N155H+Q148H",
+      "mutation_A": "N155H",
+      "mutation_B": "Q148H",
+      "freq": 0.0833,
+      "count": 1,
+      "n_resistant": 12
+    },
+    {
+      "pair": "Q148K+S230N",
+      "mutation_A": "Q148K",
+      "mutation_B": "S230N",
+      "freq": 0.0833,
+      "count": 1,
+      "n_resistant": 12
+    },
+    {
+      "pair": "S147G+S230N",
+      "mutation_A": "S147G",
+      "mutation_B": "S230N",
+      "freq": 0.0833,
+      "count": 1,
+      "n_resistant": 12
+    }
+  ],
+  "CAB": [
+    {
+      "pair": "Q148H+T97A",
+      "mutation_A": "Q148H",
+      "mutation_B": "T97A",
+      "freq": 0.25,
+      "count": 5,
+      "n_resistant": 20
+    },
+    {
+      "pair": "Q148K+S147G",
+      "mutation_A": "Q148K",
+      "mutation_B": "S147G",
+      "freq": 0.1,
+      "count": 2,
+      "n_resistant": 20
+    },
+    {
+      "pair": "G163E+N155H",
+      "mutation_A": "G163E",
+      "mutation_B": "N155H",
+      "freq": 0.05,
+      "count": 1,
+      "n_resistant": 20
+    },
+    {
+      "pair": "F121C+G163K",
+      "mutation_A": "F121C",
+      "mutation_B": "G163K",
+      "freq": 0.05,
+      "count": 1,
+      "n_resistant": 20
+    },
+    {
+      "pair": "F121C+T97M",
+      "mutation_A": "F121C",
+      "mutation_B": "T97M",
+      "freq": 0.05,
+      "count": 1,
+      "n_resistant": 20
+    }
+  ],
+  "D4T": [
+    {
+      "pair": "K210W+M41L",
+      "mutation_A": "K210W",
+      "mutation_B": "M41L",
+      "freq": 0.6632,
+      "count": 128,
+      "n_resistant": 193
+    },
+    {
+      "pair": "M41L+R215Y",
+      "mutation_A": "M41L",
+      "mutation_B": "R215Y",
+      "freq": 0.6269,
+      "count": 121,
+      "n_resistant": 193
+    },
+    {
+      "pair": "K210W+R215Y",
+      "mutation_A": "K210W",
+      "mutation_B": "R215Y",
+      "freq": 0.6062,
+      "count": 117,
+      "n_resistant": 193
+    },
+    {
+      "pair": "D67N+M41L",
+      "mutation_A": "D67N",
+      "mutation_B": "M41L",
+      "freq": 0.5855,
+      "count": 113,
+      "n_resistant": 193
+    },
+    {
+      "pair": "D67N+K210W",
+      "mutation_A": "D67N",
+      "mutation_B": "K210W",
+      "freq": 0.5389,
+      "count": 104,
+      "n_resistant": 193
+    }
+  ],
+  "DDI": [
+    {
+      "pair": "K116Y+P151M",
+      "mutation_A": "K116Y",
+      "mutation_B": "P151M",
+      "freq": 0.6383,
+      "count": 30,
+      "n_resistant": 47
+    },
+    {
+      "pair": "P151M+Y75I",
+      "mutation_A": "P151M",
+      "mutation_B": "Y75I",
+      "freq": 0.6383,
+      "count": 30,
+      "n_resistant": 47
+    },
+    {
+      "pair": "K116Y+Y75I",
+      "mutation_A": "K116Y",
+      "mutation_B": "Y75I",
+      "freq": 0.5745,
+      "count": 27,
+      "n_resistant": 47
+    },
+    {
+      "pair": "P151M+Q77L",
+      "mutation_A": "P151M",
+      "mutation_B": "Q77L",
+      "freq": 0.5106,
+      "count": 24,
+      "n_resistant": 47
+    },
+    {
+      "pair": "Q77L+Y75I",
+      "mutation_A": "Q77L",
+      "mutation_B": "Y75I",
+      "freq": 0.4894,
+      "count": 23,
+      "n_resistant": 47
+    }
+  ],
+  "DOR": [
+    {
+      "pair": "A184V+E227C",
+      "mutation_A": "A184V",
+      "mutation_B": "E227C",
+      "freq": 0.1538,
+      "count": 4,
+      "n_resistant": 26
+    },
+    {
+      "pair": "D181C+G190A",
+      "mutation_A": "D181C",
+      "mutation_B": "G190A",
+      "freq": 0.1154,
+      "count": 3,
+      "n_resistant": 26
+    },
+    {
+      "pair": "D221Y+K106I",
+      "mutation_A": "D221Y",
+      "mutation_B": "K106I",
+      "freq": 0.1154,
+      "count": 3,
+      "n_resistant": 26
+    },
+    {
+      "pair": "A184V+D221Y",
+      "mutation_A": "A184V",
+      "mutation_B": "D221Y",
+      "freq": 0.1154,
+      "count": 3,
+      "n_resistant": 26
+    },
+    {
+      "pair": "A184V+K106I",
+      "mutation_A": "A184V",
+      "mutation_B": "K106I",
+      "freq": 0.1154,
+      "count": 3,
+      "n_resistant": 26
+    }
+  ],
+  "DRV": [
+    {
+      "pair": "L63P+L90M",
+      "mutation_A": "L63P",
+      "mutation_B": "L90M",
+      "freq": 0.6875,
+      "count": 66,
+      "n_resistant": 96
+    },
+    {
+      "pair": "I84V+L63P",
+      "mutation_A": "I84V",
+      "mutation_B": "L63P",
+      "freq": 0.6562,
+      "count": 63,
+      "n_resistant": 96
+    },
+    {
+      "pair": "L33F+L63P",
+      "mutation_A": "L33F",
+      "mutation_B": "L63P",
+      "freq": 0.6354,
+      "count": 61,
+      "n_resistant": 96
+    },
+    {
+      "pair": "A71V+L63P",
+      "mutation_A": "A71V",
+      "mutation_B": "L63P",
+      "freq": 0.6042,
+      "count": 58,
+      "n_resistant": 96
+    },
+    {
+      "pair": "L63P+V32I",
+      "mutation_A": "L63P",
+      "mutation_B": "V32I",
+      "freq": 0.5833,
+      "count": 56,
+      "n_resistant": 96
+    }
+  ],
+  "DTG": [
+    {
+      "pair": "Q148H+T97A",
+      "mutation_A": "Q148H",
+      "mutation_B": "T97A",
+      "freq": 0.3182,
+      "count": 7,
+      "n_resistant": 22
+    },
+    {
+      "pair": "Q148K+S147G",
+      "mutation_A": "Q148K",
+      "mutation_B": "S147G",
+      "freq": 0.0909,
+      "count": 2,
+      "n_resistant": 22
+    },
+    {
+      "pair": "G118R+T66I",
+      "mutation_A": "G118R",
+      "mutation_B": "T66I",
+      "freq": 0.0909,
+      "count": 2,
+      "n_resistant": 22
+    },
+    {
+      "pair": "N155H+Q148H",
+      "mutation_A": "N155H",
+      "mutation_B": "Q148H",
+      "freq": 0.0909,
+      "count": 2,
+      "n_resistant": 22
+    },
+    {
+      "pair": "G118R+S230N",
+      "mutation_A": "G118R",
+      "mutation_B": "S230N",
+      "freq": 0.0455,
+      "count": 1,
+      "n_resistant": 22
+    }
+  ],
+  "EFV": [
+    {
+      "pair": "A184V+L103N",
+      "mutation_A": "A184V",
+      "mutation_B": "L103N",
+      "freq": 0.2685,
+      "count": 116,
+      "n_resistant": 432
+    },
+    {
+      "pair": "L103N+P100I",
+      "mutation_A": "L103N",
+      "mutation_B": "P100I",
+      "freq": 0.1412,
+      "count": 61,
+      "n_resistant": 432
+    },
+    {
+      "pair": "A184V+G190A",
+      "mutation_A": "A184V",
+      "mutation_B": "G190A",
+      "freq": 0.1227,
+      "count": 53,
+      "n_resistant": 432
+    },
+    {
+      "pair": "D181C+G190A",
+      "mutation_A": "D181C",
+      "mutation_B": "G190A",
+      "freq": 0.1065,
+      "count": 46,
+      "n_resistant": 432
+    },
+    {
+      "pair": "A184V+D181C",
+      "mutation_A": "A184V",
+      "mutation_B": "D181C",
+      "freq": 0.1042,
+      "count": 45,
+      "n_resistant": 432
+    }
+  ],
+  "ETR": [
+    {
+      "pair": "A184V+S179I",
+      "mutation_A": "A184V",
+      "mutation_B": "S179I",
+      "freq": 0.2453,
+      "count": 13,
+      "n_resistant": 53
+    },
+    {
+      "pair": "A184V+D181C",
+      "mutation_A": "A184V",
+      "mutation_B": "D181C",
+      "freq": 0.1698,
+      "count": 9,
+      "n_resistant": 53
+    },
+    {
+      "pair": "A184V+I101P",
+      "mutation_A": "A184V",
+      "mutation_B": "I101P",
+      "freq": 0.1509,
+      "count": 8,
+      "n_resistant": 53
+    },
+    {
+      "pair": "A184V+L103N",
+      "mutation_A": "A184V",
+      "mutation_B": "L103N",
+      "freq": 0.1132,
+      "count": 6,
+      "n_resistant": 53
+    },
+    {
+      "pair": "D181I+S179I",
+      "mutation_A": "D181I",
+      "mutation_B": "S179I",
+      "freq": 0.1132,
+      "count": 6,
+      "n_resistant": 53
+    }
+  ],
+  "EVG": [
+    {
+      "pair": "N155H+T97A",
+      "mutation_A": "N155H",
+      "mutation_B": "T97A",
+      "freq": 0.0449,
+      "count": 4,
+      "n_resistant": 89
+    },
+    {
+      "pair": "Q148H+T97A",
+      "mutation_A": "Q148H",
+      "mutation_B": "T97A",
+      "freq": 0.0449,
+      "count": 4,
+      "n_resistant": 89
+    },
+    {
+      "pair": "Q148R+S230N",
+      "mutation_A": "Q148R",
+      "mutation_B": "S230N",
+      "freq": 0.0337,
+      "count": 3,
+      "n_resistant": 89
+    },
+    {
+      "pair": "T97A+Y143R",
+      "mutation_A": "T97A",
+      "mutation_B": "Y143R",
+      "freq": 0.0337,
+      "count": 3,
+      "n_resistant": 89
+    },
+    {
+      "pair": "Q148K+S147G",
+      "mutation_A": "Q148K",
+      "mutation_B": "S147G",
+      "freq": 0.0225,
+      "count": 2,
+      "n_resistant": 89
+    }
+  ],
+  "FPV": [
+    {
+      "pair": "L63P+L90M",
+      "mutation_A": "L63P",
+      "mutation_B": "L90M",
+      "freq": 0.6026,
+      "count": 182,
+      "n_resistant": 302
+    },
+    {
+      "pair": "L63P+M46I",
+      "mutation_A": "L63P",
+      "mutation_B": "M46I",
+      "freq": 0.5629,
+      "count": 170,
+      "n_resistant": 302
+    },
+    {
+      "pair": "A71V+L63P",
+      "mutation_A": "A71V",
+      "mutation_B": "L63P",
+      "freq": 0.5397,
+      "count": 163,
+      "n_resistant": 302
+    },
+    {
+      "pair": "I62V+L63P",
+      "mutation_A": "I62V",
+      "mutation_B": "L63P",
+      "freq": 0.4934,
+      "count": 149,
+      "n_resistant": 302
+    },
+    {
+      "pair": "I84V+L63P",
+      "mutation_A": "I84V",
+      "mutation_B": "L63P",
+      "freq": 0.4901,
+      "count": 148,
+      "n_resistant": 302
+    }
+  ],
+  "IDV": [
+    {
+      "pair": "L63P+L90M",
+      "mutation_A": "L63P",
+      "mutation_B": "L90M",
+      "freq": 0.6031,
+      "count": 272,
+      "n_resistant": 451
+    },
+    {
+      "pair": "A71V+L63P",
+      "mutation_A": "A71V",
+      "mutation_B": "L63P",
+      "freq": 0.592,
+      "count": 267,
+      "n_resistant": 451
+    },
+    {
+      "pair": "I54V+L63P",
+      "mutation_A": "I54V",
+      "mutation_B": "L63P",
+      "freq": 0.5299,
+      "count": 239,
+      "n_resistant": 451
+    },
+    {
+      "pair": "L10I+L63P",
+      "mutation_A": "L10I",
+      "mutation_B": "L63P",
+      "freq": 0.5211,
+      "count": 235,
+      "n_resistant": 451
+    },
+    {
+      "pair": "L63P+M36I",
+      "mutation_A": "L63P",
+      "mutation_B": "M36I",
+      "freq": 0.4878,
+      "count": 220,
+      "n_resistant": 451
+    }
+  ],
+  "LPV": [
+    {
+      "pair": "L63P+L90M",
+      "mutation_A": "L63P",
+      "mutation_B": "L90M",
+      "freq": 0.576,
+      "count": 288,
+      "n_resistant": 500
+    },
+    {
+      "pair": "A71V+L63P",
+      "mutation_A": "A71V",
+      "mutation_B": "L63P",
+      "freq": 0.564,
+      "count": 282,
+      "n_resistant": 500
+    },
+    {
+      "pair": "I54V+L63P",
+      "mutation_A": "I54V",
+      "mutation_B": "L63P",
+      "freq": 0.52,
+      "count": 260,
+      "n_resistant": 500
+    },
+    {
+      "pair": "L63P+M46I",
+      "mutation_A": "L63P",
+      "mutation_B": "M46I",
+      "freq": 0.5,
+      "count": 250,
+      "n_resistant": 500
+    },
+    {
+      "pair": "I62V+L63P",
+      "mutation_A": "I62V",
+      "mutation_B": "L63P",
+      "freq": 0.498,
+      "count": 249,
+      "n_resistant": 500
+    }
+  ],
+  "NFV": [
+    {
+      "pair": "L63P+L90M",
+      "mutation_A": "L63P",
+      "mutation_B": "L90M",
+      "freq": 0.6084,
+      "count": 376,
+      "n_resistant": 618
+    },
+    {
+      "pair": "A71V+L63P",
+      "mutation_A": "A71V",
+      "mutation_B": "L63P",
+      "freq": 0.5421,
+      "count": 335,
+      "n_resistant": 618
+    },
+    {
+      "pair": "L63P+M36I",
+      "mutation_A": "L63P",
+      "mutation_B": "M36I",
+      "freq": 0.466,
+      "count": 288,
+      "n_resistant": 618
+    },
+    {
+      "pair": "L10I+L63P",
+      "mutation_A": "L10I",
+      "mutation_B": "L63P",
+      "freq": 0.466,
+      "count": 288,
+      "n_resistant": 618
+    },
+    {
+      "pair": "I62V+L63P",
+      "mutation_A": "I62V",
+      "mutation_B": "L63P",
+      "freq": 0.4547,
+      "count": 281,
+      "n_resistant": 618
+    }
+  ],
+  "NVP": [
+    {
+      "pair": "A184V+L103N",
+      "mutation_A": "A184V",
+      "mutation_B": "L103N",
+      "freq": 0.2608,
+      "count": 157,
+      "n_resistant": 602
+    },
+    {
+      "pair": "A184V+D181C",
+      "mutation_A": "A184V",
+      "mutation_B": "D181C",
+      "freq": 0.1246,
+      "count": 75,
+      "n_resistant": 602
+    },
+    {
+      "pair": "A184V+G190A",
+      "mutation_A": "A184V",
+      "mutation_B": "G190A",
+      "freq": 0.1113,
+      "count": 67,
+      "n_resistant": 602
+    },
+    {
+      "pair": "A184V+S179I",
+      "mutation_A": "A184V",
+      "mutation_B": "S179I",
+      "freq": 0.1047,
+      "count": 63,
+      "n_resistant": 602
+    },
+    {
+      "pair": "L103N+P100I",
+      "mutation_A": "L103N",
+      "mutation_B": "P100I",
+      "freq": 0.0947,
+      "count": 57,
+      "n_resistant": 602
+    }
+  ],
+  "RAL": [
+    {
+      "pair": "T97A+Y143R",
+      "mutation_A": "T97A",
+      "mutation_B": "Y143R",
+      "freq": 0.0625,
+      "count": 6,
+      "n_resistant": 96
+    },
+    {
+      "pair": "N155H+T97A",
+      "mutation_A": "N155H",
+      "mutation_B": "T97A",
+      "freq": 0.0521,
+      "count": 5,
+      "n_resistant": 96
+    },
+    {
+      "pair": "Q148H+T97A",
+      "mutation_A": "Q148H",
+      "mutation_B": "T97A",
+      "freq": 0.0521,
+      "count": 5,
+      "n_resistant": 96
+    },
+    {
+      "pair": "Q148R+S230N",
+      "mutation_A": "Q148R",
+      "mutation_B": "S230N",
+      "freq": 0.0312,
+      "count": 3,
+      "n_resistant": 96
+    },
+    {
+      "pair": "G163R+N155H",
+      "mutation_A": "G163R",
+      "mutation_B": "N155H",
+      "freq": 0.0312,
+      "count": 3,
+      "n_resistant": 96
+    }
+  ],
+  "RPV": [
+    {
+      "pair": "A184V+L103N",
+      "mutation_A": "A184V",
+      "mutation_B": "L103N",
+      "freq": 0.1944,
+      "count": 7,
+      "n_resistant": 36
+    },
+    {
+      "pair": "L103N+P100I",
+      "mutation_A": "L103N",
+      "mutation_B": "P100I",
+      "freq": 0.1944,
+      "count": 7,
+      "n_resistant": 36
+    },
+    {
+      "pair": "A184V+D181C",
+      "mutation_A": "A184V",
+      "mutation_B": "D181C",
+      "freq": 0.1389,
+      "count": 5,
+      "n_resistant": 36
+    },
+    {
+      "pair": "A184V+I101P",
+      "mutation_A": "A184V",
+      "mutation_B": "I101P",
+      "freq": 0.1111,
+      "count": 4,
+      "n_resistant": 36
+    },
+    {
+      "pair": "I101P+L103N",
+      "mutation_A": "I101P",
+      "mutation_B": "L103N",
+      "freq": 0.1111,
+      "count": 4,
+      "n_resistant": 36
+    }
+  ],
+  "SQV": [
+    {
+      "pair": "L63P+L90M",
+      "mutation_A": "L63P",
+      "mutation_B": "L90M",
+      "freq": 0.6214,
+      "count": 261,
+      "n_resistant": 420
+    },
+    {
+      "pair": "A71V+L63P",
+      "mutation_A": "A71V",
+      "mutation_B": "L63P",
+      "freq": 0.5762,
+      "count": 242,
+      "n_resistant": 420
+    },
+    {
+      "pair": "I84V+L63P",
+      "mutation_A": "I84V",
+      "mutation_B": "L63P",
+      "freq": 0.5071,
+      "count": 213,
+      "n_resistant": 420
+    },
+    {
+      "pair": "L10I+L63P",
+      "mutation_A": "L10I",
+      "mutation_B": "L63P",
+      "freq": 0.4905,
+      "count": 206,
+      "n_resistant": 420
+    },
+    {
+      "pair": "L63P+M36I",
+      "mutation_A": "L63P",
+      "mutation_B": "M36I",
+      "freq": 0.4857,
+      "count": 204,
+      "n_resistant": 420
+    }
+  ],
+  "TDF": [
+    {
+      "pair": "K210W+M41L",
+      "mutation_A": "K210W",
+      "mutation_B": "M41L",
+      "freq": 0.6541,
+      "count": 87,
+      "n_resistant": 133
+    },
+    {
+      "pair": "D67N+M41L",
+      "mutation_A": "D67N",
+      "mutation_B": "M41L",
+      "freq": 0.6466,
+      "count": 86,
+      "n_resistant": 133
+    },
+    {
+      "pair": "M41L+R215Y",
+      "mutation_A": "M41L",
+      "mutation_B": "R215Y",
+      "freq": 0.6316,
+      "count": 84,
+      "n_resistant": 133
+    },
+    {
+      "pair": "K210W+R215Y",
+      "mutation_A": "K210W",
+      "mutation_B": "R215Y",
+      "freq": 0.5789,
+      "count": 77,
+      "n_resistant": 133
+    },
+    {
+      "pair": "D67N+K210W",
+      "mutation_A": "D67N",
+      "mutation_B": "K210W",
+      "freq": 0.5113,
+      "count": 68,
+      "n_resistant": 133
+    }
+  ],
+  "TPV": [
+    {
+      "pair": "L63P+L90M",
+      "mutation_A": "L63P",
+      "mutation_B": "L90M",
+      "freq": 0.7273,
+      "count": 40,
+      "n_resistant": 55
+    },
+    {
+      "pair": "I84V+L63P",
+      "mutation_A": "I84V",
+      "mutation_B": "L63P",
+      "freq": 0.6909,
+      "count": 38,
+      "n_resistant": 55
+    },
+    {
+      "pair": "A71V+L63P",
+      "mutation_A": "A71V",
+      "mutation_B": "L63P",
+      "freq": 0.6545,
+      "count": 36,
+      "n_resistant": 55
+    },
+    {
+      "pair": "L63P+M36I",
+      "mutation_A": "L63P",
+      "mutation_B": "M36I",
+      "freq": 0.6182,
+      "count": 34,
+      "n_resistant": 55
+    },
+    {
+      "pair": "I62V+L63P",
+      "mutation_A": "I62V",
+      "mutation_B": "L63P",
+      "freq": 0.5818,
+      "count": 32,
+      "n_resistant": 55
+    }
+  ]
+}

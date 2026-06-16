@@ -1,0 +1,148 @@
+
+HIV Drug Resistance — Task 1: Dataset Curation
+==============================================================
+Reference: Rhee et al. 2006 PNAS + Stanford HIVDB biological cutoffs
+Datasets: PI · NRTI · NNRTI · INI  (processed independently)
+Data folder: C:\Users\jeevi\Downloads\HIV\2_preprocessing
+
+==============================================================
+  PI  [PR]
+==============================================================
+    Raw=4350 | Clinical=4146 (-204 lab) | Dedup=3447 (-699 longitudinal)
+Stage B.5: Removed 7 Unknown-subtype sequences
+Remaining: 3440
+  Stage C: Sequence reconstruction + DRM mixture filter...
+    Coverage removed: 1766 | DRM mixture removed: 0 → 1674 remain
+  Stage D (novel): Jaccard mutation-set dedup (threshold=0.85)...
+    Jaccard dedup: 1674 sequences, 6 wildtype-like
+    Jaccard(>=0.85): 1674 → 1602 (72 resistance-profile duplicates removed)
+
+  PI: 4350 → 4146 → 3447 → 1602  [MEETS min=500]
+  Stage E (novel): Three-tier labels + confidence weights...
+
+  Label balance — S=susceptible · I=intermediate(conf=0.5) · H=high-resistant:
+    FPV    cut=3.0/20  S= 795  I= 367  H= 302  NaN= 138
+    ATV    cut=3.0/20  S= 456  I= 191  H= 383  NaN= 572
+    IDV    cut=3.0/20  S= 747  I= 346  H= 451  NaN=  58
+    LPV    cut=3.0/20  S= 647  I= 205  H= 500  NaN= 250
+    NFV    cut=3.0/20  S= 635  I= 315  H= 618  NaN=  34
+    SQV    cut=3.0/20  S= 894  I= 244  H= 420  NaN=  44
+    TPV    cut=3.0/20  S= 611  I= 176  H=  55  NaN= 760
+    DRV    cut=3.0/20  S= 449  I= 127  H=  96  NaN= 930
+  Stage F (novel): Subtype polymorphism flagging...
+    Subtype flag: 113 sequences have natural polymorphisms flagged
+  Stage G: Validation statistics...
+  Shannon entropy: mean=0.417 bits
+  Pairwise identity: 0.855 ± 0.051
+  Active DRM sites (>1%): 31
+  Highest-freq DRMs: [63, 10, 71, 36, 93, 46, 54, 62]
+  Non-B subtype: 7.4%
+
+==============================================================
+  NRTI  [RT]
+==============================================================
+    Raw=5355 | Clinical=4913 (-442 lab) | Dedup=2970 (-1943 longitudinal)
+Stage B.5: Removed 25 Unknown-subtype sequences
+Remaining: 2945
+  Stage C: Sequence reconstruction + DRM mixture filter...
+    Coverage removed: 1 | DRM mixture removed: 773 → 2171 remain
+  Stage D (novel): Jaccard mutation-set dedup (threshold=0.85)...
+    Jaccard dedup: 2171 sequences, 2 wildtype-like
+    Jaccard(>=0.85): 2171 → 2150 (21 resistance-profile duplicates removed)
+
+  NRTI: 5355 → 4913 → 2970 → 2150  [MEETS min=500]
+  Stage E (novel): Three-tier labels + confidence weights...
+
+  Label balance — S=susceptible · I=intermediate(conf=0.5) · H=high-resistant:
+    3TC    cut=3.0/25  S= 745  I= 323  H=1026  NaN=  56
+    ABC    cut=2.0/8  S= 850  I= 902  H= 243  NaN= 155
+    AZT    cut=3.0/25  S=1181  I= 494  H= 415  NaN=  60
+    D4T    cut=1.5/4  S=1322  I= 573  H= 193  NaN=  62
+    DDI    cut=2.0/10  S=1557  I= 500  H=  47  NaN=  46
+    TDF    cut=1.4/4  S=1096  I= 477  H= 133  NaN= 444
+  Stage F (novel): Subtype polymorphism flagging...
+    Subtype flag: 89 sequences have natural polymorphisms flagged
+  Stage G: Validation statistics...
+  Shannon entropy: mean=0.204 bits
+  Pairwise identity: 0.926 ± 0.026
+  Active DRM sites (>1%): 17
+  Highest-freq DRMs: [215, 184, 41, 67, 219, 210, 70, 69]
+  Non-B subtype: 4.4%
+
+==============================================================
+  NNRTI  [RT]
+==============================================================
+    Raw=4911 | Clinical=4034 (-877 lab) | Dedup=3385 (-649 longitudinal)
+Stage B.5: Removed 31 Unknown-subtype sequences
+Remaining: 3354
+  Stage C: Sequence reconstruction + DRM mixture filter...
+    Coverage removed: 1280 | DRM mixture removed: 433 → 1641 remain
+  Stage D (novel): Jaccard mutation-set dedup (threshold=0.85)...
+    Jaccard dedup: 1641 sequences, 3 wildtype-like
+    Jaccard(>=0.85): 1641 → 1564 (77 resistance-profile duplicates removed)
+
+  NNRTI: 4911 → 4034 → 3385 → 1564  [MEETS min=500]
+  Stage E (novel): Three-tier labels + confidence weights...
+
+  Label balance — S=susceptible · I=intermediate(conf=0.5) · H=high-resistant:
+    EFV    cut=3.0/25  S= 790  I= 233  H= 432  NaN= 109
+    NVP    cut=3.0/25  S= 698  I= 138  H= 602  NaN= 126
+    ETR    cut=3.0/25  S= 442  I= 136  H=  53  NaN= 933
+    RPV    cut=3.0/25  S= 115  I=  63  H=  36  NaN=1350
+    DOR    cut=3.0/25  S=  27  I=  34  H=  26  NaN=1477  *** UNDERPOWERED ***
+  Stage F (novel): Subtype polymorphism flagging...
+    Subtype flag: 89 sequences have natural polymorphisms flagged
+  Stage G: Validation statistics...
+  Shannon entropy: mean=0.200 bits
+  Pairwise identity: 0.929 ± 0.023
+  Active DRM sites (>1%): 17
+  Highest-freq DRMs: [184, 103, 181, 179, 101, 98, 190, 108]
+  Non-B subtype: 6.2%
+
+==============================================================
+  INI  [IN]
+==============================================================
+    Raw=1986 | Clinical=1177 (-809 lab) | Dedup=722 (-455 longitudinal)
+Stage B.5: Removed 103 Unknown-subtype sequences
+Remaining: 619
+  Stage C: Sequence reconstruction + DRM mixture filter...
+    Coverage removed: 1 | DRM mixture removed: 65 → 553 remain
+  Stage D (novel): Jaccard mutation-set dedup (threshold=0.85)...
+    Jaccard dedup: 553 sequences, 6 wildtype-like
+    Jaccard(>=0.85): 553 → 532 (21 resistance-profile duplicates removed)
+
+  INI: 1986 → 1177 → 722 → 532  [MEETS min=500]
+  Stage E (novel): Three-tier labels + confidence weights...
+
+  Label balance — S=susceptible · I=intermediate(conf=0.5) · H=high-resistant:
+    RAL    cut=2.5/10  S= 311  I=  19  H=  96  NaN= 106
+    EVG    cut=2.5/10  S= 282  I=  25  H=  89  NaN= 136
+    DTG    cut=2.5/10  S= 178  I=  36  H=  22  NaN= 296
+    BIC    cut=2.5/10  S= 166  I=  19  H=  12  NaN= 335  *** UNDERPOWERED ***
+    CAB    cut=2.5/10  S= 121  I=  32  H=  20  NaN= 359
+  Stage F (novel): Subtype polymorphism flagging...
+    Subtype flag: 89 sequences have natural polymorphisms flagged
+  Stage G: Validation statistics...
+  Shannon entropy: mean=0.170 bits
+  Pairwise identity: 0.945 ± 0.017
+  Active DRM sites (>1%): 11
+  Highest-freq DRMs: [163, 148, 230, 97, 155, 143, 92, 95]
+  Non-B subtype: 17.1%
+
+==============================================================
+  Generating validation figure...
+  Validation figure saved → ./curated\validation_report.png
+  Saving outputs...
+
+  Outputs saved to: C:\Users\jeevi\Downloads\HIV\2_preprocessing\curated/
+
+==============================================================
+  FINAL SUMMARY
+==============================================================
+Drug_Class  N_Raw  N_Clinical  N_Dedup  N_Final  Retention_%  Mean_ID  Std_ID  Mean_Entropy  Pct_NonB  N_DRM_active  Meets_500
+        PI   4350        4146     3447     1602         36.8    0.855   0.051         0.417       7.4            31       True
+      NRTI   5355        4913     2970     2150         40.1    0.926   0.026         0.204       4.4            17       True
+     NNRTI   4911        4034     3385     1564         31.8    0.929   0.023         0.200       6.2            17       True
+       INI   1986        1177      722      532         26.8    0.945   0.017         0.170      17.1            11       True
+
+Done. All files in: C:\Users\jeevi\Downloads\HIV\2_preprocessing\curated/

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+
+# Local/nested repository metadata should not be committed as project files.
+Grab-AIforSEA/.git*/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

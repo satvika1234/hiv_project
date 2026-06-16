@@ -1,0 +1,137 @@
+Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount("/content/drive", force_remount=True).
+Device: cuda
+Data dir   : /content/drive/MyDrive/hiv_data
+Output dir : /content/drive/MyDrive/hiv_data/embeddings
+
+  ✓  PI_curated.csv  (1602 rows)
+  ✓  NRTI_curated.csv  (2150 rows)
+  ✓  NNRTI_curated.csv  (1564 rows)
+  ✓  INI_curated.csv  (532 rows)
+Config OK.
+Polymorphism dict loaded.
+  PR subtypes : ['A', 'C', 'CRF01_AE', 'CRF02_AG', 'D', 'F', 'G']
+  RT subtypes : ['A', 'C', 'CRF01_AE', 'CRF02_AG', 'D', 'F', 'G']
+  IN subtypes : ['A', 'C', 'CRF01_AE', 'CRF02_AG', 'D', 'F', 'G']
+Helper functions defined.
+Loading ESM-2 650M  (downloads ~1.3 GB on first run)...
+Model ready.
+
+
+============================================================
+  PI
+============================================================
+  Loaded 1602 sequences
+  Subtypes: {'B': 1483, 'CRF02_AG': 30, 'G': 29, 'C': 24, 'F': 9, 'A': 7, 'J': 4, 'D': 4, 'CRF13_cpx': 3, 'CRF01_AE': 3, 'H': 2, 'CRF45_cpx': 2, 'CRF18_cpx': 1, 'CRF09_cpx': 1}
+  Building subtype wildtypes...
+  All 14 subtypes covered.
+  Embedding patient sequences...
+  batch: 100%|██████████| 401/401 [01:20<00:00,  4.97it/s]
+  Embedding subtype wildtype sequences...
+  batch: 100%|██████████| 2/2 [00:00<00:00,  4.96it/s]
+  Saved WT embeddings: (14, 1280)
+  Saved F1: (1602, 1280)
+  Saved F2: (1602, 1280)
+  Saved F3: (1602, 1280)
+  F1 mean L2 norm : 7.366  (expected ~7–8)
+  F2 mean L2 norm : 8.164  (expected ~7–9)
+  F3 mean L2 norm : 0.500  (expected ~1.5–3.5, NOT near 0)
+  Sequences with mutant positions (F2 ≠ F1): 1593/1602
+  *** WARNING: F3 norm is suspiciously low (0.500). Check that build_subtype_wildtypes is using HXB2 as base. ***
+
+============================================================
+  NRTI
+============================================================
+  Loaded 2150 sequences
+  Subtypes: {'B': 2056, 'G': 22, 'CRF02_AG': 20, 'C': 15, 'D': 9, 'A': 6, 'CRF06_cpx': 4, 'F': 4, 'CRF12_BF': 3, 'CRF11_cpx': 3, 'CRF09_cpx': 1, 'CRF13_cpx': 1, 'CRF01_AE': 1, 'G + J': 1, 'H': 1, 'G + Unknown': 1, 'CRF45_cpx': 1, 'CRF25_cpx': 1}
+  Building subtype wildtypes...
+  All 18 subtypes covered.
+  Embedding patient sequences...
+  batch: 100%|██████████| 538/538 [10:50<00:00,  1.21s/it]
+  Embedding subtype wildtype sequences...
+  batch: 100%|██████████| 2/2 [00:02<00:00,  1.22s/it]
+  Saved WT embeddings: (18, 1280)
+  Saved F1: (2150, 1280)
+  Saved F2: (2150, 1280)
+  Saved F3: (2150, 1280)
+  F1 mean L2 norm : 8.681  (expected ~7–8)
+  F2 mean L2 norm : 8.912  (expected ~7–9)
+  F3 mean L2 norm : 1.112  (expected ~1.5–3.5, NOT near 0)
+  Sequences with mutant positions (F2 ≠ F1): 2144/2150
+  ✓  F3 norm looks correct.
+
+
+Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount("/content/drive", force_remount=True).
+Device: cuda
+Data dir   : /content/drive/MyDrive/hiv_data
+Output dir : /content/drive/MyDrive/hiv_data/embeddings
+
+============================================================
+  NNRTI
+============================================================
+  Loaded 1564 sequences
+  Subtypes: {'B': 1467, 'CRF02_AG': 20, 'G': 19, 'A': 16, 'C': 13, 'D': 7, 'CRF06_cpx': 4, 'F': 3, 'CRF11_cpx': 3, 'H': 1, 'CRF01_AE': 1, 'B + G': 1, 'A1': 1, 'CRF13_cpx': 1, 'G + J': 1, 'CRF09_cpx': 1, 'CRF25_cpx': 1, 'CRF45_cpx': 1, 'G + Unknown': 1, 'AE': 1, 'A + G ': 1}
+  Building subtype wildtypes...
+  All 21 subtypes covered.
+  Embedding patient sequences...
+  batch: 100%|██████████| 391/391 [07:56<00:00,  1.22s/it]
+  Embedding subtype wildtype sequences...
+  batch: 100%|██████████| 2/2 [00:02<00:00,  1.22s/it]
+  Saved WT embeddings: (21, 1280)
+  Saved F1: (1564, 1280)
+  Saved F2: (1564, 1280)
+  Saved F3: (1564, 1280)
+  F1 mean L2 norm : 8.540  (expected ~7–8)
+  F2 mean L2 norm : 8.772  (expected ~7–9)
+  F3 mean L2 norm : 0.832  (expected ~1.5–3.5, NOT near 0)
+  Sequences with mutant positions (F2 ≠ F1): 1561/1564
+  ✓  F3 norm looks correct.
+
+============================================================
+NNRTI extraction done.
+Embeddings saved to: /content/drive/MyDrive/hiv_data/embeddings
+
+Files written:
+  NNRTI_F1.npy                         shape=(1564, 1280)
+  NNRTI_F2.npy                         shape=(1564, 1280)
+  NNRTI_F3.npy                         shape=(1564, 1280)
+  NNRTI_wt_embeddings.npy              shape=(21, 1280)
+
+  ✓  INI_curated.csv  (532 rows)
+Config OK.
+INI polymorphism dict loaded.
+  Subtypes: ['A', 'C', 'CRF01_AE', 'CRF02_AG', 'D', 'F', 'G']
+Helper functions defined.
+Loading ESM-2 650M  (downloads ~1.3 GB on first run)...
+Model ready.
+
+
+============================================================
+  INI
+============================================================
+  Loaded 532 sequences
+  Subtypes: {'B': 441, 'C': 24, 'A': 22, 'CRF02_AG': 12, 'D': 10, 'CRF01_AE': 8, 'F': 6, 'G': 5, 'CRF03_AB': 1, 'A1': 1, 'CRF12_BF': 1, 'CRF06_cpx': 1}
+  Building subtype wildtypes...
+  All 12 subtypes covered.
+  Embedding patient sequences...
+  batch: 100%|██████████| 133/133 [01:24<00:00,  1.57it/s]
+  Embedding subtype wildtype sequences...
+  batch: 100%|██████████| 2/2 [00:01<00:00,  1.66it/s]
+  Saved WT embeddings: (12, 1280)
+  Saved F1: (532, 1280)
+  Saved F2: (532, 1280)
+  Saved F3: (532, 1280)
+  F1 mean L2 norm : 7.189  (expected ~7–8)
+  F2 mean L2 norm : 7.875  (expected ~7–9)
+  F3 mean L2 norm : 0.182  (expected ~1.5–3.5, NOT near 0)
+  Sequences with mutant positions (F2 ≠ F1): 532/532
+  *** WARNING: F3 norm is suspiciously low (0.182). Check that build_subtype_wildtypes is using HXB2 as base. ***
+
+============================================================
+INI extraction complete.
+Embeddings saved to: /content/drive/MyDrive/hiv_data/embeddings
+
+Files written:
+  INI_F1.npy                           shape=(532, 1280)
+  INI_F2.npy                           shape=(532, 1280)
+  INI_F3.npy                           shape=(532, 1280)
+  INI_wt_embeddings.npy                shape=(12, 1280)
