@@ -171,6 +171,16 @@ def load_class_data(task_class):
 def build_label_matrix(df, drugs):
     labels = np.full((len(df), len(drugs)), -1, dtype=np.int64)
     for j, drug in enumerate(drugs):
+        tri_col = f"{drug}_3class"
+        mask_col = f"{drug}_mask"
+        if tri_col in df.columns:
+            tri = pd.to_numeric(df[tri_col], errors="coerce").fillna(-1).astype(np.int64)
+            if mask_col in df.columns:
+                mask = pd.to_numeric(df[mask_col], errors="coerce").fillna(0).astype(np.int64)
+                tri = tri.where(mask == 1, -1)
+            labels[:, j] = tri.clip(lower=-1, upper=2).values
+            continue
+
         if drug not in df.columns:
             continue
         lo, hi = CUTOFFS[drug]
