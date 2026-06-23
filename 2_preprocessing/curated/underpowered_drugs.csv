@@ -1,0 +1,5 @@
+Drug,Drug_Class,Total_Labeled,Susceptible,Intermediate,Resistant,Missing,Reason
+RAL,INI,439,351,13,75,60,Intermediate < 20
+DTG,INI,169,122,32,15,330,Resistant < 20
+BIC,INI,136,110,18,8,363,Intermediate < 20; Resistant < 20
+CAB,INI,116,80,23,13,383,Resistant < 20

@@ -231,7 +231,7 @@ def load_and_stage_ab(csv_path, drugs):
 # STAGE C  ·  Sequence reconstruction + DRM mixture filter
 # ══════════════════════════════════════════════════════════════════════════════
 
-def resolve_position(val, consensus_aa, is_drm):
+def resolve_position_legacy(val, consensus_aa, is_drm):
     """
     Map one HIVDB position cell to a single amino acid.
 
@@ -273,7 +273,7 @@ def resolve_position(val, consensus_aa, is_drm):
     return consensus_aa, True, False
 
 
-def stage_c(df, pos_cols, consensus, drm_positions, enzyme, label):
+def stage_c_legacy(df, pos_cols, consensus, drm_positions, enzyme, label):
     """
     Reconstruct full protein sequences and apply filters.
 
@@ -291,7 +291,7 @@ def stage_c(df, pos_cols, consensus, drm_positions, enzyme, label):
             pos1   = i + 1
             is_drm = pos1 in drm_positions
             con    = consensus[i] if i < len(consensus) else 'X'
-            aa, is_gap, is_dm = resolve_position(row.get(col, np.nan), con, is_drm)
+            aa, is_gap, is_dm = resolve_position_legacy(row.get(col, np.nan), con, is_drm)
             seq_list.append('X' if (is_gap or aa is None) else aa)
             if is_gap or aa is None: n_gap += 1
             if is_dm:                n_dm  += 1
@@ -344,6 +344,137 @@ def stage_c(df, pos_cols, consensus, drm_positions, enzyme, label):
 # ══════════════════════════════════════════════════════════════════════════════
 # STAGE D  ·  Jaccard mutation-set deduplication  [NOVEL]
 # ══════════════════════════════════════════════════════════════════════════════
+
+def resolve_position_v2(val, consensus_aa, is_drm):
+    """
+    Map one HIVDB position cell to a single amino acid with mixture metadata.
+
+    Returns: (amino_acid, is_ambiguous, is_drm_mixture, mixture_mut)
+    """
+    if pd.isna(val):
+        return None, True, False, None
+
+    val = str(val).strip()
+
+    if val == '-':
+        return consensus_aa, False, False, None
+
+    if val in ('.', '#', '~', '*'):
+        return None, True, False, None
+
+    if len(val) == 1 and val in STANDARD_AAS:
+        return val, False, False, None
+
+    clean = [c for c in val if c in STANDARD_AAS]
+    if clean:
+        if is_drm:
+            return consensus_aa, False, True, ''.join(clean)
+        return consensus_aa, False, False, None
+
+    return None, True, False, None
+
+
+def stage_c_v2(df, pos_cols, consensus, drm_positions, enzyme, label):
+    """
+    Reconstruct full protein sequences with three-track mixture handling.
+
+    DRM-mixture sequences are retained for downstream confidence weighting.
+    Coverage is checked only in the assay-relevant resistance window.
+    """
+    seqs, ambig_fracs = [], []
+    mix_positions, mix_muts, has_drm_mixture = [], [], []
+
+    for _, row in df.iterrows():
+        seq_list, n_ambig = [], 0
+        row_mix_positions, row_mix_muts = [], []
+
+        for i, col in enumerate(pos_cols):
+            pos1 = i + 1
+            con = consensus[i] if i < len(consensus) else 'X'
+            aa, is_ambig, is_dm, mix_mut = resolve_position_v2(
+                row.get(col, np.nan),
+                con,
+                pos1 in drm_positions,
+            )
+
+            seq_list.append('X' if (is_ambig or aa is None) else aa)
+            if is_ambig or aa is None:
+                n_ambig += 1
+            if is_dm:
+                row_mix_positions.append(pos1)
+                row_mix_muts.append(f"{con}{pos1}{mix_mut}")
+
+        seqs.append(''.join(seq_list))
+        ambig_fracs.append(n_ambig / max(len(pos_cols), 1))
+        mix_positions.append(json.dumps(row_mix_positions))
+        mix_muts.append(json.dumps(row_mix_muts))
+        has_drm_mixture.append(len(row_mix_positions) > 0)
+
+    df = df.copy()
+    df['sequence'] = seqs
+    df['_ambig_frac'] = ambig_fracs
+    df['mixture_positions'] = mix_positions
+    df['mixture_muts'] = mix_muts
+    df['has_drm_mixture'] = has_drm_mixture
+    df['drm_mixture_flag'] = df['has_drm_mixture']
+
+    if enzyme == 'PR':
+        # PR is 99aa - require complete coverage, no gaps at all
+        cov_ok = df['sequence'].apply(lambda s: s.count('X') == 0)
+
+    elif enzyme == 'RT' and label == 'NRTI':
+        # Only check positions 40-219 (0-indexed 39:219)
+        # These are the NRTI resistance window positions
+        # Sequences can have dots everywhere else - that is normal
+        def _nrti_cov(seq):
+            w = seq[39:219]
+            return w.count('X') / max(len(w), 1) <= 0.20
+        cov_ok = df['sequence'].apply(_nrti_cov)
+
+    elif enzyme == 'RT' and label == 'NNRTI':
+        # Only check positions 90-348 (0-indexed 89:348)
+        def _nnrti_cov(seq):
+            w = seq[89:348]
+            return w.count('X') / max(len(w), 1) <= 0.20
+        cov_ok = df['sequence'].apply(_nnrti_cov)
+
+    elif enzyme == 'IN':
+        # Only check positions 51-263 (0-indexed 50:263)
+        def _in_cov(seq):
+            w = seq[50:263]
+            return w.count('X') / max(len(w), 1) <= 0.10
+        cov_ok = df['sequence'].apply(_in_cov)
+
+    else:
+        cov_ok = pd.Series(True, index=df.index)
+
+    keep = cov_ok
+    df_out = df[keep].copy().reset_index(drop=True)
+    n_fail_cov = int((~keep).sum())
+    n_mix = int(df_out['has_drm_mixture'].sum())
+    df_out = df_out.drop(columns=['_ambig_frac'])
+
+    print(f"    Coverage removed: {n_fail_cov} | DRM mixtures kept (flagged): {n_mix} "
+          f"| {len(df_out)} remain")
+    return df_out
+
+
+def apply_mixture_confidence(df, drug_cols):
+    """Cap per-drug confidence at 0.5 for retained DRM-mixture sequences."""
+    if 'has_drm_mixture' not in df.columns:
+        return df
+
+    df = df.copy()
+    mix = df['has_drm_mixture'].astype(bool)
+    for drug in drug_cols:
+        conf_col = f'{drug}_conf'
+        if conf_col not in df.columns:
+            continue
+        conf = pd.to_numeric(df[conf_col], errors='coerce')
+        mask = mix & conf.notna()
+        df.loc[mask, conf_col] = np.minimum(conf[mask], 0.5)
+    return df
+
 
 def parse_mut_set(comp_mut_list):
     """'L10I, K20R, M46I' → frozenset({'L10I', 'K20R', 'M46I'})"""
@@ -441,14 +572,15 @@ def stage_e(df, drugs):
         conf  = np.where(fc.isna(), np.nan,
                 np.where((fc > lo) & (fc <= hi), 0.5, 1.0))
 
-        # DRM electrophoretic mixtures → cap confidence at 0.5 (Intermediate)
-        if 'drm_mixture_flag' in df.columns:
-            mix = df['drm_mixture_flag'].values
-            conf = np.where(~fc.isna() & mix,
-                            np.minimum(conf, 0.5), conf)
+        tri_label = np.where(fc.isna(), -1,
+                    np.where(fc <= lo, 0,
+                    np.where(fc <= hi, 1, 2))).astype(np.int8)
+        label_mask = np.where(fc.isna(), 0, 1).astype(np.int8)
 
         df[f'{drug}_label'] = label
         df[f'{drug}_conf']  = conf
+        df[f'{drug}_3class'] = tri_label
+        df[f'{drug}_mask'] = label_mask
 
         n_s  = int((~fc.isna() & (fc <= lo)).sum())
         n_i  = int((~fc.isna() & (fc > lo) & (fc <= hi)).sum())
@@ -457,6 +589,7 @@ def stage_e(df, drugs):
         stats[drug] = {
             'susceptible': n_s, 'intermediate': n_i,
             'high_resistant': n_h, 'not_measured': n_nm,
+            'total_labeled': n_s + n_i + n_h,
             'lower_cutoff': lo, 'upper_cutoff': hi,
             'underpowered': n_s < 50 or (n_i + n_h) < 50,
         }
@@ -1452,6 +1585,16 @@ def curate(csv_path, label, consensus, drugs, drm_positions, enzyme_key):
     # ── A + B ──────────────────────────────────────────────────────────────────
     df, n_raw, n_clin, n_dedup = load_and_stage_ab(csv_path, drugs)
 
+    # Separate non-B for out-of-distribution evaluation
+    df_nonB = df[df['Subtype'] != 'B'].reset_index(drop=True)
+    df      = df[df['Subtype'] == 'B'].reset_index(drop=True)
+
+    # Save non-B separately for subtype generalisation evaluation
+    df_nonB.to_csv(os.path.join(OUTPUT_DIR, f"{label}_nonB.csv"), index=False)
+
+    print(f"  Subtype B kept: {len(df)}")
+    print(f"  Non-B separated for OOD eval: {len(df_nonB)}")
+
     pos_cols = sorted(
         [c for c in df.columns if c.startswith('P') and c[1:].isdigit()],
         key=lambda x: int(x[1:])
@@ -1459,7 +1602,7 @@ def curate(csv_path, label, consensus, drugs, drm_positions, enzyme_key):
 
     # ── C ──────────────────────────────────────────────────────────────────────
     print(f"  Stage C: Sequence reconstruction + DRM mixture filter...")
-    df = stage_c(df, pos_cols, consensus, drm_positions, enzyme_key, label)
+    df = stage_c_v2(df, pos_cols, consensus, drm_positions, enzyme_key, label)
 
     # ── D ──────────────────────────────────────────────────────────────────────
     print(f"  Stage D (novel): Jaccard mutation-set dedup "
@@ -1473,6 +1616,7 @@ def curate(csv_path, label, consensus, drugs, drm_positions, enzyme_key):
     # ── E ──────────────────────────────────────────────────────────────────────
     print(f"  Stage E (novel): Three-tier labels + confidence weights...")
     df, label_stats = stage_e(df, drugs)
+    df = apply_mixture_confidence(df, drugs)
 
     print(f"\n  Label balance — S=susceptible · I=intermediate(conf=0.5) · H=high-resistant:")
     for drug in drugs:
@@ -1509,10 +1653,13 @@ def curate(csv_path, label, consensus, drugs, drm_positions, enzyme_key):
     # Keep only columns needed downstream
     keep_cols = (
         ['SeqID', 'PtID', 'Subtype', 'IsolateName', 'CompMutList', 'sequence',
-         'subtype_polymorphisms', 'drm_mixture_flag']
+         'subtype_polymorphisms', 'drm_mixture_flag', 'mixture_positions',
+         'mixture_muts', 'has_drm_mixture']
         + [d for d in drugs if d in df.columns]
         + [f'{d}_label' for d in drugs if f'{d}_label' in df.columns]
         + [f'{d}_conf'  for d in drugs if f'{d}_conf'  in df.columns]
+        + [f'{d}_3class' for d in drugs if f'{d}_3class' in df.columns]
+        + [f'{d}_mask' for d in drugs if f'{d}_mask' in df.columns]
     )
     keep_cols = [c for c in keep_cols if c in df.columns]
     df = df[keep_cols]
@@ -1535,12 +1682,75 @@ def curate(csv_path, label, consensus, drugs, drm_positions, enzyme_key):
 # ══════════════════════════════════════════════════════════════════════════════
 
 def save_all(results, output_dir):
+    output_dir = os.path.abspath(os.path.normpath(output_dir))
+    os.makedirs(output_dir, exist_ok=True)
+
     rows = []
+    label_rows = []
+    underpowered_rows = []
+    phenotype_rows = []
+    all_drugs = sorted({
+        drug
+        for r in results.values()
+        for drug in r.get('drug_cols', [])
+    })
     for cls, r in results.items():
         df = r['df']
 
         # Curated CSV  (used by all downstream tasks)
         df.to_csv(os.path.join(output_dir, f'{cls}_curated.csv'), index=False)
+
+        for drug in r.get('drug_cols', []):
+            stats = r.get('label_stats', {}).get(drug, {})
+            n_s = int(stats.get('susceptible', 0))
+            n_i = int(stats.get('intermediate', 0))
+            n_r = int(stats.get('high_resistant', 0))
+            n_m = int(stats.get('not_measured', 0))
+            total_labeled = int(stats.get('total_labeled', n_s + n_i + n_r))
+
+            label_rows.append({
+                'Drug': drug,
+                'Susceptible': n_s,
+                'Intermediate': n_i,
+                'Resistant': n_r,
+                'Missing': n_m,
+                'Total_Labeled': total_labeled,
+            })
+
+            class_counts = {
+                'Susceptible': n_s,
+                'Intermediate': n_i,
+                'Resistant': n_r,
+            }
+            low_classes = [
+                name for name, count in class_counts.items()
+                if count < 20
+            ]
+            if total_labeled < 100 or low_classes:
+                underpowered_rows.append({
+                    'Drug': drug,
+                    'Drug_Class': cls,
+                    'Total_Labeled': total_labeled,
+                    'Susceptible': n_s,
+                    'Intermediate': n_i,
+                    'Resistant': n_r,
+                    'Missing': n_m,
+                    'Reason': '; '.join(
+                        (['Total_Labeled < 100'] if total_labeled < 100 else [])
+                        + [f'{name} < 20' for name in low_classes]
+                    ),
+                })
+
+        for _, row in df.iterrows():
+            phenotype_row = {
+                'Drug_Class': cls,
+                'SequenceID': row.get('SeqID', row.get('SequenceID', 'UNK')),
+            }
+            for drug in all_drugs:
+                phenotype_row[f'{drug}_3class'] = int(row.get(f'{drug}_3class', -1))
+            for drug in all_drugs:
+                phenotype_row[f'{drug}_mask'] = int(row.get(f'{drug}_mask', 0))
+            phenotype_rows.append(phenotype_row)
 
         # FASTA  (used by Task 2 — ESM-2 embedding)
         with open(os.path.join(output_dir, f'{cls}_sequences.fasta'), 'w') as f:
@@ -1569,6 +1779,12 @@ def save_all(results, output_dir):
 
     summary = pd.DataFrame(rows)
     summary.to_csv(os.path.join(output_dir, 'curation_summary.csv'), index=False)
+    pd.DataFrame(label_rows).to_csv(
+        os.path.join(output_dir, 'label_distribution.csv'), index=False)
+    pd.DataFrame(underpowered_rows).to_csv(
+        os.path.join(output_dir, 'underpowered_drugs.csv'), index=False)
+    pd.DataFrame(phenotype_rows).to_csv(
+        os.path.join(output_dir, 'multilabel_phenotype_matrix.csv'), index=False)
 
     # Per-drug train/val/test splits (70/15/15, stratified on HC labels)
     print("\n  Generating train/val/test splits per drug...")
